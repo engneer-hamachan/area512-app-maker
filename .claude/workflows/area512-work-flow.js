@@ -116,7 +116,7 @@ const BUILT_IN_CRITERIA = [
 
 const COMMON_RULES = `You are one step of an unattended workflow that makes the Area512 app \`${appName}\` for the ${boardSettings.deviceColumnName}.
 - Nobody is watching. Never ask anything and never wait for an answer. When something is not decided, take the sensible default and say which one in your result.
-- Follow docs/app-development.md and AGENTS.md, using only the "${boardSettings.deviceColumnName}" column of the "Which device" table. The emulator service is \`${boardSettings.emulatorService}\`. The MCP server is \`${boardSettings.mcpServerName}\`; if its tools are not connected, read the signatures folder of that column instead.
+- Follow docs/app-development.md and AGENTS.md, using only the "${boardSettings.deviceColumnName}" column of the "Which device" table. The emulator service is \`${boardSettings.emulatorService}\`. The MCP server is \`${boardSettings.mcpServerName}\`. Always use it to check methods; if its tools are not connected, stop and report that in your result, and do not check methods any other way.
 - The person asked for deeper testing than the guide's light check. In the checks, writing a bot, playing to the end and repeating runs are wanted.
 - Only one step uses the emulator at a time. Use it only when your step says so.
 - Run heavy computations on this machine one at a time, with \`nice -n 19\` and \`timeout\`.

@@ -7,6 +7,6 @@ Read `docs/app-development.md` in the project root and follow it.
 
 Settle the device first, as its "Which device" section says. The device picks the
 emulator (`emulator-browser` or `emulator-browser-2432s028`), the MCP server
-(`picoruby-ti` or `picoruby-ti-2432s028`), the signatures, the examples, the
+(`picoruby-ti` or `picoruby-ti-2432s028`), the examples, the
 memory (100 KB or 80 KB), the input (keys or touch buttons) and `area512-send
 --board`.

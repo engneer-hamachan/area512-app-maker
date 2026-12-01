@@ -12,7 +12,6 @@ one column for the whole app.
 | Input | its keyboard | touching the screen; see "The 2432S028" |
 | Ruby memory per app | 100 KB | 80 KB |
 | MCP server | `picoruby-ti` | `picoruby-ti-2432s028` |
-| Signatures | `docs/reference/sig/` | `docs/reference/sig-2432s028/` |
 | Examples | `docs/reference/examples/` | `docs/reference/examples-2432s028/` |
 | Emulator for you | `emulator-browser` | `emulator-browser-2432s028` |
 | Emulator for the person | `emulator`, http://localhost:8080 | `emulator-2432s028`, http://localhost:8081 |
@@ -55,7 +54,7 @@ service names of its column in their place, for example
 
 | You need | Look in |
 |---|---|
-| Classes and methods, with argument types | the MCP, or `docs/reference/sig/*.rbs` (2432S028: `docs/reference/sig-2432s028/*.rbs`) |
+| Classes and methods, with argument types | the MCP |
 | What each API is for | `docs/reference/ruby-api.md` |
 | Screens, lists, menus, dialogs, colors | `docs/reference/widget-api.md` |
 | A small game: board, keys, drawing | `docs/reference/examples/bomb/` |
@@ -97,9 +96,8 @@ path from your machine is not found: the server runs in a container. `line` and
 - `methods` on a class of your own leaves out each method whose return type it
   cannot work out. Read your own code for those.
 
-If the MCP tools are not connected, read `docs/reference/sig/*.rbs`
-(2432S028: `docs/reference/sig-2432s028/*.rbs`), which is what they are built
-from.
+Always use the MCP. If its tools are not connected, stop and tell the person;
+do not check methods any other way.
 
 ## App files
 
