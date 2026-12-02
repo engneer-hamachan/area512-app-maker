@@ -441,7 +441,7 @@ function stagePrompt(stage, criteria, references, planSummary, attempt) {
     : ''
   return `${COMMON_RULES}
 
-Build stage "${stage.title}" of the app in \`${appDirectory}/\` (and its other apps, if the plan has several), following docs/app-development.md and \`${runDirectory}/plan.md\`. You may use the emulator.
+Build stage "${stage.title}" of the app in \`${appDirectory}/\` (and its other apps, each in a folder inside \`${appDirectory}/\`, if the plan has several), following docs/app-development.md and \`${runDirectory}/plan.md\`. You may use the emulator.
 
 Goal of this stage: ${stage.goal}
 ${retryNote}${redesignNote}
@@ -522,7 +522,7 @@ async function runBuildStage(stage, criteria, references, planSummary) {
 function finalCheckPrompt(planSummary) {
   return `${COMMON_RULES}
 
-Play the finished app in \`${appDirectory}/\` (and its other apps, if the plan has several) in the emulator as a person would, and fix only fatal bugs. You may use the emulator.
+Play the finished app in \`${appDirectory}/\` (and its other apps, each in a folder inside \`${appDirectory}/\`, if the plan has several) in the emulator as a person would, and fix only fatal bugs. You may use the emulator.
 
 Plan: ${planSummary}
 

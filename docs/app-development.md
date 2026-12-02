@@ -217,7 +217,19 @@ nothing moves when the next scene's app starts.
 
 When the optimized game still does not fit, split it at a change of scene into apps
 and switch between them with `Area512.run_next(path)`: when the current app
-returns, the file manager runs `path` right away, such as `/home/apps/<name>-battle`.
+returns, the file manager runs `path` right away, such as `/home/apps/<name>/battle`.
+
+Put every other app of the game inside the first app's folder, each in a folder
+of its own with its own `main.manifest`: `apps/<name>/battle/`. Never put one
+next to it as `apps/<name>-battle/`: every folder in `apps/` shows in the file
+list as an app of its own, and `area512-send apps/<name>` sends only
+`apps/<name>`, so `run_next` finds nothing there and the file manager comes
+back. Files that the first app reads, such as tables, are read from the other
+apps by their full path, such as `/home/apps/<name>/names.txt`.
+
+The compiler compiles only the `.rb` files right in the folder it is given. Run
+it once for each folder: `docker compose run --rm compiler apps/<name>`, then
+`docker compose run --rm compiler apps/<name>/battle`.
 Pass what the next app needs through a file under `/data` with `SD.write`, and
 read it back with `SD.read`. See "Area512" in `docs/reference/ruby-api.md`.
 
@@ -528,6 +540,7 @@ type `recv` on the soft keyboard and tap `Enter`.
 
 ```sh
 docker compose run --rm compiler apps/mygame    # writes the .mrb files
+docker compose run --rm compiler apps/mygame/battle   # and those of each app inside it
 bin/area512-send-linux-amd64 apps/mygame        # sends the folder
 bin/area512-send-linux-amd64 --board 2432s028 apps/mygame   # to the 2432S028
 ```

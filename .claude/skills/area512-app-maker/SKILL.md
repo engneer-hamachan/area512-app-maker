@@ -10,3 +10,10 @@ emulator (`emulator-browser` or `emulator-browser-2432s028`), the MCP server
 (`picoruby-ti` or `picoruby-ti-2432s028`), the examples, the
 memory (100 KB or 80 KB), the input (keys or touch buttons) and `area512-send
 --board`.
+
+A game of several apps keeps them all in one folder: the first app is
+`apps/<name>/`, and every other app is a folder inside it, such as
+`apps/<name>/battle/`, started with `Area512.run_next("/home/apps/<name>/battle")`.
+Never make `apps/<name>-battle/` next to it: it shows as a separate app in the
+file list, it is not sent with `apps/<name>`, and the hand-off goes back to the
+file manager. See "Hand off to another app" in `docs/app-development.md`.
