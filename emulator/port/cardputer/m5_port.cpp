@@ -90,6 +90,9 @@ EmulatedPower::getBatteryVoltage(void) {
 void
 area512_bluetooth_poll_keyboard(void) {}
 
+void
+area512_bluetooth_release_if_unconnected_timed_out(void) {}
+
 static uint8_t s_key_events[KEY_EVENT_QUEUE_LENGTH];
 static std::atomic<uint32_t> s_key_event_write_count{0};
 static std::atomic<uint32_t> s_key_event_read_count{0};
