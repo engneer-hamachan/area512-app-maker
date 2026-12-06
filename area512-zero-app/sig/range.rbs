@@ -1,0 +1,19 @@
+class Range
+  include Enumerable
+
+  def ==: (untyped other) -> bool
+
+  def ===: (untyped object) -> bool
+
+  def exclude_end?: () -> bool
+
+  def first: () -> untyped
+
+  def inspect: () -> String
+
+  def last: () -> untyped
+
+  def to_s: () -> String
+
+  def each: () { (untyped element) -> untyped } -> self
+end

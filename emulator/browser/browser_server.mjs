@@ -32,6 +32,10 @@ page.on('console', (message) => {
   }
 });
 
+// The page that `reboot` opens again. On the CardputerZero it names the app
+// to run.
+let emulatorPageUrl = EMULATOR_URL;
+
 const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 
 async function requireTouchScreen() {
@@ -60,7 +64,7 @@ async function openEmulator() {
 
   for (;;) {
     try {
-      await page.goto(EMULATOR_URL);
+      await page.goto(emulatorPageUrl);
       break;
     } catch (error) {
       if (Date.now() > deadline) {
@@ -150,6 +154,12 @@ const commandHandlers = {
     await openEmulator();
 
     return '';
+  },
+  // The CardputerZero's page runs one app, compiled when the page opens.
+  async run({ appName }) {
+    emulatorPageUrl = `${EMULATOR_URL}/?app=${encodeURIComponent(appName)}`;
+
+    return commandHandlers.reboot();
   },
 };
 

@@ -13,3 +13,10 @@ command = "docker"
 args = ["compose", "--progress", "quiet", "run", "--rm", "-T", "picoruby-ti-mcp-2432s028"]
 disabled_tools = ["diagnostic"]
 default_tools_approval_mode = "approve"
+
+# The same type checker with the CardputerZero's classes, such as Theme.
+[mcp_servers.picoruby-ti-cardputerzero]
+command = "docker"
+args = ["compose", "--progress", "quiet", "run", "--rm", "-T", "picoruby-ti-mcp-cardputerzero"]
+disabled_tools = ["diagnostic"]
+default_tools_approval_mode = "approve"

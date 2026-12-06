@@ -1,0 +1,34 @@
+# The picoruby-ti MCP with the CardputerZero's classes. compose.yaml adds the
+# project's area512-zero-app/ as the context area512-zero-app, whose sig/ has
+# every signature of the runtime: picoruby-ti's own sig/ is replaced with it,
+# as the picoruby-ti target of area512-zero-app's own Makefile does.
+FROM golang:1.26-trixie AS build
+
+ARG PICORUBY_TI_REF=main
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ruby \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+
+RUN git clone --depth 1 --branch "$PICORUBY_TI_REF" \
+    --recurse-submodules --shallow-submodules \
+    https://github.com/engneer-hamachan/picoruby-ti.git
+
+WORKDIR /src/picoruby-ti
+
+COPY --from=area512-zero-app sig /src/area512-zero-app-sig
+
+RUN rm -f sig/*.rbs \
+  && cp /src/area512-zero-app-sig/*.rbs sig/ \
+  && make gendb \
+  && make -C lsp build
+
+FROM debian:trixie-slim
+
+COPY --from=build /src/picoruby-ti/lsp/picoruby-ti-lsp /usr/local/bin/picoruby-ti-lsp
+
+WORKDIR /workspace
+
+ENTRYPOINT ["picoruby-ti-lsp", "--mcp"]

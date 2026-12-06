@@ -1,0 +1,95 @@
+class File < IO
+  def atime: () -> Time
+
+  def ctime: () -> Time
+
+  def mtime: () -> Time
+
+  def flock: (Integer operation) -> (Integer | bool)
+
+  def fsync: () -> Integer
+
+  def inspect: () -> String
+
+  def path: () -> String
+
+  def size: () -> Integer
+
+  def truncate: (Integer length) -> Integer
+
+  def self.basename: (String path, ?String suffix) -> String
+
+  def self.chmod: (Integer mode, *String paths) -> Integer
+
+  def self.delete: (*String paths) -> Integer
+
+  def self.unlink: (*String paths) -> Integer
+
+  def self.directory?: (String path) -> bool
+
+  def self.dirname: (String path) -> String
+
+  def self.exist?: (String path) -> bool
+
+  def self.expand_path: (String path, ?String default_directory) -> String
+
+  def self.extname: (String path) -> String
+
+  def self.file?: (String path) -> bool
+
+  def self.foreach: (String path) { (String line) -> untyped } -> nil
+
+  def self.join: (*String names) -> String
+
+  # Read a file whole, or length bytes from offset
+  def self.load_file: (String path, ?Integer length, ?Integer offset) -> String
+
+  def self.new: (String | Integer path_or_file_descriptor, ?String mode, ?Integer permission) -> File
+
+  def self.open: (String path, ?String mode, ?Integer permission) -> File
+               | [T] (String path, ?String mode, ?Integer permission) { (File file) -> T } -> T
+
+  def self.path: (String | File path_or_file) -> String
+
+  def self.pipe?: (String path) -> bool
+
+  def self.readlink: (String path) -> String
+
+  def self.realpath: (String path, ?String directory) -> String
+
+  def self.rename: (String from, String to) -> Integer
+
+  def self.size: (String path) -> Integer
+
+  def self.size?: (String path) -> (Integer | nil)
+
+  def self.socket?: (String path) -> bool
+
+  def self.symlink: (String target, String link) -> Integer
+
+  def self.symlink?: (String path) -> bool
+
+  def self.umask: (?Integer mask) -> Integer
+
+  def self.zero?: (String path) -> bool
+end
+
+module FileTest
+  def self.directory?: (String path) -> bool
+
+  def self.exist?: (String path) -> bool
+
+  def self.file?: (String path) -> bool
+
+  def self.pipe?: (String path) -> bool
+
+  def self.size: (String path) -> Integer
+
+  def self.size?: (String path) -> (Integer | nil)
+
+  def self.socket?: (String path) -> bool
+
+  def self.symlink?: (String path) -> bool
+
+  def self.zero?: (String path) -> bool
+end

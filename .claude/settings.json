@@ -10,11 +10,13 @@
       "Edit(bots/**)",
       "Edit(workflow-runs/**)",
       "mcp__picoruby-ti",
-      "mcp__picoruby-ti-2432s028"
+      "mcp__picoruby-ti-2432s028",
+      "mcp__picoruby-ti-cardputerzero"
     ],
     "deny": [
       "mcp__picoruby-ti__diagnostic",
       "mcp__picoruby-ti-2432s028__diagnostic",
+      "mcp__picoruby-ti-cardputerzero__diagnostic",
       "Bash(rake)",
       "Bash(rake:*)"
     ]

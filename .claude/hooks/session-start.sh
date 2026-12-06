@@ -17,7 +17,7 @@ fi
 
 # Build only if the hook, compose.yaml or an image's files changed since the last build.
 hashes=/var/lib/docker/.area512-session-start.sha256
-files() { git ls-files .claude/hooks compose.yaml docker emulator tools; }
+files() { git ls-files .claude/hooks compose.yaml docker emulator tools area512-zero-app; }
 if ! sha256sum --check --status "$hashes" 2>/dev/null; then
   rm -f "$hashes"
   work=$(mktemp -d)

@@ -1,0 +1,65 @@
+class Integer
+  def %: ((Integer | Float) other) -> (Integer | Float)
+
+  def &: (Integer other) -> Integer
+
+  def *: ((Integer | Float) other) -> (Integer | Float)
+
+  def **: ((Integer | Float) other) -> (Integer | Float)
+
+  def +: ((Integer | Float) other) -> (Integer | Float)
+
+  def +@: () -> Integer
+
+  def -: ((Integer | Float) other) -> (Integer | Float)
+
+  def -@: () -> Integer
+
+  def /: ((Integer | Float) other) -> (Integer | Float)
+
+  def <: ((Integer | Float) other) -> bool
+
+  def <<: (Integer count) -> Integer
+
+  def <=: ((Integer | Float) other) -> bool
+
+  def <=>: (untyped other) -> (Integer | nil)
+
+  def ==: (untyped other) -> bool
+
+  def >: ((Integer | Float) other) -> bool
+
+  def >=: ((Integer | Float) other) -> bool
+
+  def >>: (Integer count) -> Integer
+
+  def ^: (Integer other) -> Integer
+
+  # The bit at index
+  def []: (Integer index) -> Integer
+
+  def abs: () -> Integer
+
+  def chr: () -> String
+
+  # The value limited to min..max
+  def clamp: ((Integer | Float) min, (Integer | Float) max) -> (Integer | Float)
+
+  def downto: (Integer limit) { (Integer value) -> untyped } -> self
+
+  def upto: (Integer limit) { (Integer value) -> untyped } -> self
+
+  def times: () { (Integer index) -> untyped } -> self
+
+  def inspect: (?Integer base) -> String
+
+  def to_f: () -> Float
+
+  def to_i: () -> Integer
+
+  def to_s: (?Integer base) -> String
+
+  def |: (Integer other) -> Integer
+
+  def ~: () -> Integer
+end

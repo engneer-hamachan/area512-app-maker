@@ -1,0 +1,42 @@
+class Float
+  def *: ((Integer | Float) other) -> Float
+
+  def **: ((Integer | Float) other) -> Float
+
+  def +: ((Integer | Float) other) -> Float
+
+  def +@: () -> Float
+
+  def -: ((Integer | Float) other) -> Float
+
+  def -@: () -> Float
+
+  def /: ((Integer | Float) other) -> Float
+
+  def <: ((Integer | Float) other) -> bool
+
+  def <=: ((Integer | Float) other) -> bool
+
+  def <=>: ((Integer | Float) other) -> (Integer | nil)
+
+  def ==: (untyped other) -> bool
+
+  def ===: (untyped other) -> bool
+
+  def >: ((Integer | Float) other) -> bool
+
+  def >=: ((Integer | Float) other) -> bool
+
+  def abs: () -> Float
+
+  # The value limited to min..max
+  def clamp: ((Integer | Float) min, (Integer | Float) max) -> (Integer | Float)
+
+  def inspect: () -> String
+
+  def to_f: () -> Float
+
+  def to_i: () -> Integer
+
+  def to_s: () -> String
+end

@@ -1,0 +1,88 @@
+class Object
+  include Kernel
+
+  def !: () -> bool
+
+  def !=: (untyped other) -> bool
+
+  def <=>: (untyped other) -> (Integer | nil)
+
+  def ==: (untyped other) -> bool
+
+  def ===: (untyped other) -> bool
+
+  def __id__: () -> Integer
+
+  def object_id: () -> Integer
+
+  def alias_method: ((Symbol | String) new_name, (Symbol | String) old_name) -> Symbol
+
+  def ancestors: () -> Array[Class]
+
+  def attr_accessor: (*Symbol names) -> nil
+
+  def attr_reader: (*Symbol names) -> nil
+
+  def block_given?: () -> bool
+
+  def class: () -> Class
+
+  # Whether the receiver is a class
+  def class?: () -> bool
+
+  def const_defined?: ((Symbol | String) name) -> bool
+
+  def const_get: (Symbol name) -> untyped
+
+  def constants: () -> Array[Symbol]
+
+  def dup: () -> self
+
+  def extend: (*untyped modules) -> self
+
+  def include: (*untyped modules) -> self
+
+  def inspect: () -> String
+
+  def instance_eval: () { (self receiver) -> untyped } -> untyped
+
+  def instance_of?: (untyped class_or_module) -> bool
+
+  def instance_variable_get: ((Symbol | String) name) -> untyped
+
+  def instance_variable_set: ((Symbol | String) name, untyped value) -> untyped
+
+  def instance_variables: () -> Array[Symbol]
+
+  def is_a?: (untyped class_or_module) -> bool
+
+  def kind_of?: (untyped class_or_module) -> bool
+
+  def loop: () { () -> untyped } -> nil
+
+  def methods: () -> Array[Symbol]
+
+  def nil?: () -> bool
+
+  def private: (*Symbol names) -> nil
+
+  def protected: (*Symbol names) -> nil
+
+  def public: (*Symbol names) -> nil
+
+  def raise: (?untyped exception, ?String message) -> bot
+
+  def respond_to?: ((Symbol | String) name) -> bool
+
+  def send: ((Symbol | String) name, *untyped arguments) -> untyped
+
+  def sleep: ((Integer | Float) seconds) -> Integer
+
+  def sleep_ms: (Integer milliseconds) -> Integer
+
+  def sprintf: (String format, *untyped arguments) -> String
+
+  def to_s: () -> String
+
+  def self.new: (*untyped arguments) -> untyped
+end

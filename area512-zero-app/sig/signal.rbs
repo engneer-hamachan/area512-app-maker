@@ -1,0 +1,16 @@
+class SignalException < Exception
+end
+
+class Interrupt < SignalException
+end
+
+module Signal
+  def self.list: () -> Hash[String, Integer]
+
+  def self.raise: ((Integer | String | Symbol) signal) -> void
+
+  def self.trap: ((Integer | String | Symbol) signal, ?(String | Proc | nil) command) -> untyped
+               | ((Integer | String | Symbol) signal) { (Integer signal_number) -> untyped } -> untyped
+
+  private def self.signum: ((Integer | String | Symbol) signal) -> Integer
+end

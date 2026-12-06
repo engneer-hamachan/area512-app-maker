@@ -1,0 +1,136 @@
+class IO
+  include Enumerable
+
+  def <<: (untyped object) -> self
+
+  def close: () -> nil
+
+  def close_on_exec=: (bool close_on_exec) -> bool
+
+  def close_on_exec?: () -> bool
+
+  def close_write: () -> nil
+
+  def closed?: () -> bool
+
+  # Run the block in cooked mode
+  def cooked: () { (IO io) -> untyped } -> untyped
+
+  def cooked!: () -> self
+
+  def each: () { (String line) -> untyped } -> self
+
+  def each_byte: () { (Integer byte) -> untyped } -> self
+
+  def each_char: () { (String character) -> untyped } -> self
+
+  def each_line: () { (String line) -> untyped } -> self
+
+  def echo=: (bool echo) -> bool
+
+  def echo?: () -> bool
+
+  def eof: () -> bool
+
+  def eof?: () -> bool
+
+  def fileno: () -> Integer
+
+  def to_i: () -> Integer
+
+  def flush: () -> self
+
+  # Wait for one key and return it
+  def getch: () -> String
+
+  def getbyte: () -> (Integer | nil)
+
+  def getc: () -> (String | nil)
+
+  def gets: () -> (String | nil)
+
+  def hash: () -> Integer
+
+  def isatty: () -> bool
+
+  def tty?: () -> bool
+
+  def pid: () -> (Integer | nil)
+
+  def pos: () -> Integer
+
+  def tell: () -> Integer
+
+  def pos=: (Integer position) -> Integer
+
+  def pread: (Integer length, Integer offset) -> String
+
+  def print: (*untyped objects) -> nil
+
+  def printf: (String format, *untyped arguments) -> nil
+
+  def puts: (*untyped objects) -> nil
+
+  def pwrite: (String string, Integer offset) -> Integer
+
+  # Run the block in raw mode
+  def raw: () { (IO io) -> untyped } -> untyped
+
+  def raw!: () -> self
+
+  def read: (?Integer length) -> (String | nil)
+
+  # Read the keys typed so far without waiting; nil when none
+  def read_nonblock: (Integer max_length, ?String buffer) -> (String | nil)
+
+  def readbyte: () -> Integer
+
+  def readchar: () -> String
+
+  def readline: () -> String
+
+  def readlines: () -> Array[String]
+
+  def rewind: () -> Integer
+
+  def seek: (Integer offset, ?Integer whence) -> Integer
+
+  def sync: () -> bool
+
+  def sync=: (bool sync) -> bool
+
+  def sysread: (Integer length, ?String buffer) -> String
+
+  def sysseek: (Integer offset, ?Integer whence) -> Integer
+
+  def syswrite: (String string) -> Integer
+
+  def ungetbyte: ((Integer | String) byte) -> nil
+
+  def ungetc: (String character) -> nil
+
+  def write: (*untyped objects) -> Integer
+
+  def self.clear_screen: () -> nil
+
+  def self.for_fd: (Integer file_descriptor, ?String mode) -> IO
+
+  def self.get_cursor_position: () -> [Integer, Integer]
+
+  def self.new: (Integer file_descriptor, ?String mode) -> IO
+
+  def self.open: (Integer file_descriptor, ?String mode) -> IO
+               | [T] (Integer file_descriptor, ?String mode) { (IO io) -> T } -> T
+
+  def self.pipe: () -> [IO, IO]
+               | [T] () { ([IO, IO] pipe) -> T } -> T
+
+  def self.popen: (String command, ?String mode) -> IO
+                | [T] (String command, ?String mode) { (IO io) -> T } -> T
+
+  def self.select: (Array[IO] reads, ?Array[IO] writes, ?Array[IO] errors, ?(Integer | Float) timeout) -> (Array[Array[IO]] | nil)
+
+  def self.sysopen: (String path, ?String mode, ?Integer permission) -> Integer
+
+  def self.wait_terminal: (?timeout: (Integer | Float)) -> String
+end

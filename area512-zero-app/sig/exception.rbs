@@ -1,0 +1,50 @@
+class Exception
+  def self.new: (?String message) -> Exception
+
+  def message: () -> String
+end
+
+class StandardError < Exception
+end
+
+class RuntimeError < StandardError
+end
+
+class ArgumentError < StandardError
+end
+
+class TypeError < StandardError
+end
+
+class IndexError < StandardError
+end
+
+class RangeError < StandardError
+end
+
+class NameError < StandardError
+end
+
+class NoMethodError < NameError
+end
+
+class ZeroDivisionError < StandardError
+end
+
+class IOError < StandardError
+end
+
+class EOFError < IOError
+end
+
+class LoadError < StandardError
+end
+
+class NoMemoryError < Exception
+end
+
+class NotImplementedError < Exception
+end
+
+class NoMatchingPatternError < StandardError
+end

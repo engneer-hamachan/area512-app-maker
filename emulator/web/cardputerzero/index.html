@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Area512 Emulator (CardputerZero)</title>
+  <link rel="stylesheet" href="emulator.css">
+</head>
+<body>
+  <main>
+    <h1>Area512 Emulator (CardputerZero)</h1>
+    <div class="device">
+      <canvas id="screen" width="320" height="170" tabindex="0" aria-label="Area512 screen" style="aspect-ratio: 320 / 170"></canvas>
+    </div>
+    <p id="status" role="status">Starting…</p>
+    <button id="reload" type="button">Reload apps and start again</button>
+    <section class="transfer" aria-labelledby="apps-title">
+      <h2 id="apps-title">Apps</h2>
+      <ul id="apps"></ul>
+    </section>
+    <dl class="keys">
+      <dt>Click the screen</dt><dd>Then type: the keys go to the app</dd>
+      <dt>Arrow keys</dt><dd>The arrow keys</dd>
+      <dt>Esc, Enter, Tab, Backspace</dt><dd>The same keys</dd>
+      <dt>Ctrl + a letter</dt><dd>The same keys</dd>
+    </dl>
+  </main>
+  <script src="keyboard_input.js"></script>
+  <script src="emulator.js"></script>
+  <script src="area512.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+class String
+  def !: () -> bool
+
+  def *: (Integer count) -> String
+
+  def +: (String other) -> String
+
+  def <: (String other) -> bool
+
+  def <<: ((String | Integer) string_or_codepoint) -> String
+
+  def <=: (String other) -> bool
+
+  def <=>: (untyped other) -> (Integer | nil)
+
+  def ==: (untyped other) -> bool
+
+  def ===: (untyped other) -> bool
+
+  def >: (String other) -> bool
+
+  def >=: (String other) -> bool
+
+  def []: (untyped index_or_range) -> (String | nil)
+        | (Integer start, Integer length) -> (String | nil)
+
+  def []=: (untyped index_or_range, String replacement) -> String
+
+  # A copy of the bytes, as a binary String
+  def b: () -> String
+
+  def bytes: () -> Array[Integer]
+
+  def bytesize: () -> Integer
+
+  def byteslice: (Integer start, ?Integer length) -> (String | nil)
+
+  def chomp: () -> String
+
+  def chomp!: () -> (String | nil)
+
+  def clear: () -> String
+
+  def downcase: () -> String
+
+  def downcase!: () -> (String | nil)
+
+  def dup: () -> String
+
+  def each_byte: () { (Integer byte) -> untyped } -> self
+
+  def each_char: () { (String character) -> untyped } -> self
+
+  def each_line: (?String separator, ?chomp: bool) { (String line) -> untyped } -> self
+
+  def empty?: () -> bool
+
+  def end_with?: (String suffix) -> bool
+
+  def getbyte: (Integer index) -> (Integer | nil)
+
+  # Every occurrence of the String pattern replaced
+  def gsub: (String pattern, String replacement) -> String
+
+  def include?: (String other) -> bool
+
+  def index: ((String | Integer) substring_or_codepoint, ?Integer offset) -> (Integer | nil)
+
+  def inspect: () -> String
+
+  def intern: () -> Symbol
+
+  def length: () -> Integer
+
+  def size: () -> Integer
+
+  def ljust: (Integer width, ?String padding) -> String
+
+  def lstrip: () -> String
+
+  def lstrip!: () -> (String | nil)
+
+  def ord: () -> Integer
+
+  # Index of the last occurrence of needle
+  def rindex: (String needle) -> (Integer | nil)
+
+  def rjust: (Integer width, ?String padding) -> String
+
+  def rstrip: () -> String
+
+  def rstrip!: () -> (String | nil)
+
+  def setbyte: (Integer index, Integer byte) -> Integer
+
+  def slice: (untyped index_or_range) -> (String | nil)
+           | (Integer start, Integer length) -> (String | nil)
+
+  # Remove and return the slice
+  def slice!: (untyped index_or_range) -> (String | nil)
+            | (Integer start, Integer length) -> (String | nil)
+
+  def split: (?String separator, ?Integer limit) -> Array[String]
+
+  def start_with?: (String prefix) -> bool
+
+  def strip: () -> String
+
+  def strip!: () -> (String | nil)
+
+  def to_f: () -> Float
+
+  def to_i: (?Integer base) -> Integer
+
+  def to_s: () -> String
+
+  def to_sym: () -> Symbol
+
+  def tr: (String source, String replacement) -> String
+
+  def tr!: (String source, String replacement) -> (String | nil)
+
+  def upcase: () -> String
+
+  def upcase!: () -> (String | nil)
+
+  def self.new: (?String string) -> String
+end

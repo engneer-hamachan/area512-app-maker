@@ -1,0 +1,10 @@
+# The type of true and false for picoruby-ti.
+class Bool
+  def !: () -> bool
+
+  def ===: (untyped other) -> bool
+
+  def to_s: () -> String
+
+  def inspect: () -> String
+end

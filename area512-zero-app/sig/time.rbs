@@ -1,0 +1,68 @@
+class Time
+  def +: ((Integer | Float) seconds) -> Time
+
+  def -: (Time other) -> Float
+       | ((Integer | Float) seconds) -> Time
+
+  def <: (Time other) -> bool
+
+  def <=: (Time other) -> bool
+
+  def <=>: (Time other) -> Integer
+
+  def ==: (untyped other) -> bool
+
+  def >: (Time other) -> bool
+
+  def >=: (Time other) -> bool
+
+  def year: () -> Integer
+
+  def mon: () -> Integer
+
+  def mday: () -> Integer
+
+  def hour: () -> Integer
+
+  def min: () -> Integer
+
+  def sec: () -> Integer
+
+  def usec: () -> Integer
+
+  def wday: () -> Integer
+
+  def sunday?: () -> bool
+
+  def monday?: () -> bool
+
+  def tuesday?: () -> bool
+
+  def wednesday?: () -> bool
+
+  def thursday?: () -> bool
+
+  def friday?: () -> bool
+
+  def saturday?: () -> bool
+
+  def inspect: () -> String
+
+  def to_s: () -> String
+
+  def to_f: () -> Float
+
+  def to_i: () -> Integer
+
+  def self.at: ((Integer | Float) seconds) -> Time
+
+  def self.local: (Integer year, ?Integer month, ?Integer day, ?Integer hour, ?Integer minute, ?Integer second) -> Time
+
+  def self.mktime: (Integer year, ?Integer month, ?Integer day, ?Integer hour, ?Integer minute, ?Integer second) -> Time
+
+  def self.new: (?Integer year, ?Integer month, ?Integer day, ?Integer hour, ?Integer minute, ?Integer second) -> Time
+
+  def self.now: () -> Time
+
+  def self.unixtime_offset: () -> Integer
+end

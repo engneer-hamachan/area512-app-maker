@@ -15,6 +15,18 @@ services:
     volumes:
       - .:/workspace:ro
 
+  # The type checker MCP with the CardputerZero's classes, from the .rbs files
+  # of area512-zero-app/sig.
+  picoruby-ti-mcp-cardputerzero:
+    build:
+      context: docker/picoruby-ti-mcp
+      dockerfile: Dockerfile.cardputerzero
+      additional_contexts:
+        area512-zero-app: area512-zero-app
+    image: area512-picoruby-ti-mcp-cardputerzero
+    volumes:
+      - .:/workspace:ro
+
   # Runs an app's logic tests with PicoRuby on this machine, without the
   # emulator: docker compose run --rm picoruby apps/<name> <test.rb>...
   picoruby:
@@ -81,3 +93,44 @@ services:
     volumes:
       - ./screenshots:/workspace/screenshots
       - ./bots:/workspace/bots:ro
+
+  # The emulator of the CardputerZero: http://localhost:8082/?app=<name>.
+  emulator-cardputerzero:
+    profiles: ["cardputerzero"]
+    build:
+      context: emulator
+      dockerfile: cardputerzero/Dockerfile
+      additional_contexts:
+        area512-zero-app: area512-zero-app
+    image: area512-emulator-cardputerzero
+    ports:
+      - "${AREA512_EMULATOR_CARDPUTERZERO_PORT:-8082}:8080"
+    volumes:
+      - ./apps:/workspace/apps:ro
+
+  # The agent's own emulator of the CardputerZero, in headless Chromium.
+  emulator-browser-cardputerzero:
+    profiles: ["cardputerzero"]
+    build: emulator/browser
+    depends_on:
+      - emulator-cardputerzero
+    environment:
+      AREA512_EMULATOR_URL: http://emulator-cardputerzero:8080
+    volumes:
+      - ./screenshots:/workspace/screenshots
+      - ./bots:/workspace/bots:ro
+
+  # Puts an app on the CardputerZero over ssh, with the computer's ~/.ssh:
+  # docker compose run --rm send-cardputerzero USER@ADDRESS apps/<name>
+  send-cardputerzero:
+    profiles: ["cardputerzero"]
+    build: tools/cardputerzero-send
+    image: area512-send-cardputerzero
+    volumes:
+      - .:/workspace:ro
+      - type: bind
+        source: ~/.ssh
+        target: /host-ssh
+        read_only: true
+        bind:
+          create_host_path: false

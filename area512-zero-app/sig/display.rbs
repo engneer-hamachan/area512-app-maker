@@ -1,0 +1,10 @@
+class Display
+  # Screen width in pixels
+  def self.width: () -> Integer
+
+  # Screen height in pixels
+  def self.height: () -> Integer
+
+  # Fill the whole screen with a 0xRRGGBB color
+  def self.fill_screen: (Integer color) -> nil
+end

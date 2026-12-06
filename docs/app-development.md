@@ -2,24 +2,30 @@
 
 ## Which device
 
-Area512 runs on two devices. Use the one the person names. If they do not say,
-ask whether they have the Cardputer or the ESP32-2432S028 (a board with a 2.8
-inch touch screen, also called CYD). The device decides every row below, so use
-one column for the whole app.
+Area512 runs on three devices. Use the one the person names. If they do not
+say, ask whether they have the Cardputer, the CardputerZero or the
+ESP32-2432S028 (a board with a 2.8 inch touch screen, also called CYD). The
+device decides every row below, so use one column for the whole app.
 
-| | Cardputer | ESP32-2432S028 |
-|---|---|---|
-| Input | its keyboard | touching the screen; see "The 2432S028" |
-| Ruby memory per app | 100 KB | 80 KB |
-| MCP server | `picoruby-ti` | `picoruby-ti-2432s028` |
-| Examples | `docs/reference/examples/` | `docs/reference/examples-2432s028/` |
-| Emulator for you | `emulator-browser` | `emulator-browser-2432s028` |
-| Emulator for the person | `emulator`, http://localhost:8080 | `emulator-2432s028`, http://localhost:8081 |
-| Sending | `area512-send apps/<name>` | `area512-send --board 2432s028 apps/<name>` |
+| | Cardputer | ESP32-2432S028 | CardputerZero |
+|---|---|---|---|
+| Input | its keyboard | touching the screen; see "The 2432S028" | its keyboard; see "The CardputerZero" |
+| Screen of the app | 240x135 | 240x135 | 320x170 |
+| Ruby memory per app | 100 KB | 80 KB | no fixed limit; see "The CardputerZero" |
+| MCP server | `picoruby-ti` | `picoruby-ti-2432s028` | `picoruby-ti-cardputerzero` |
+| Examples | `docs/reference/examples/` | `docs/reference/examples-2432s028/` | `docs/reference/examples-cardputerzero/` |
+| Emulator for you | `emulator-browser` | `emulator-browser-2432s028` | `emulator-browser-cardputerzero` |
+| Emulator for the person | `emulator`, http://localhost:8080 | `emulator-2432s028`, http://localhost:8081 | `emulator-cardputerzero`, http://localhost:8082/?app=<name> |
+| Sending | `area512-send apps/<name>` | `area512-send --board 2432s028 apps/<name>` | `send-cardputerzero`; see "Put it on the device" |
 
 The commands below are written for the Cardputer. For the 2432S028, put the
 service names of its column in their place, for example
 `docker compose exec -T emulator-browser-2432s028 area512 screenshot`.
+
+The CardputerZero is a Linux board, and Area512 runs its apps in another way:
+its own classes (`Sprite`, `Display`, `Theme`, `Area512Data`), each app a
+program of its own, and no 100 KB memory. Read "The CardputerZero" first. It
+says which sections below do not apply.
 
 ## The steps
 
@@ -40,6 +46,13 @@ service names of its column in their place, for example
    docker compose up -d emulator-browser-2432s028
    ```
 
+   For the CardputerZero:
+
+   ```sh
+   docker compose build emulator-cardputerzero emulator-browser-cardputerzero picoruby-ti-mcp-cardputerzero
+   docker compose up -d emulator-browser-cardputerzero
+   ```
+
 3. Create `apps/<name>/` with `main.manifest` and `.ti-loader.manifest`.
 4. Look up what you need: read "Where things are", then the closest example.
 5. Write the code, checking each method with the MCP.
@@ -47,7 +60,9 @@ service names of its column in their place, for example
 7. Do a light check. See "Check the app".
 8. Tell the person how to try it: `docker compose up -d emulator`, then
    http://localhost:8080. For the 2432S028: `docker compose up -d
-   emulator-2432s028`, then http://localhost:8081.
+   emulator-2432s028`, then http://localhost:8081. For the CardputerZero:
+   `docker compose up -d emulator-cardputerzero`, then
+   http://localhost:8082/?app=<name>.
 9. Put it on the device when they ask. See "Put it on the device".
 
 ## Where things are
@@ -55,20 +70,23 @@ service names of its column in their place, for example
 | You need | Look in |
 |---|---|
 | Classes and methods, with argument types | the MCP |
-| What each API is for | `docs/reference/ruby-api.md` |
-| Screens, lists, menus, dialogs, colors | `docs/reference/widget-api.md` |
+| What each API is for | `docs/reference/ruby-api.md` (CardputerZero: "The CardputerZero" below) |
+| Screens, lists, menus, dialogs, colors | `docs/reference/widget-api.md` (not on the CardputerZero) |
 | A small game: board, keys, drawing | `docs/reference/examples/bomb/` |
 | Saving data, many files | `docs/reference/examples/solitair/` |
 | A calendar or list tool, dates | `docs/reference/examples/scheduler/` |
 | Text entry, documents | `docs/reference/examples/writer/` |
 | Every Widget in use | `docs/reference/examples/gallery/` |
-| Filer, editor and dot editor keys | `docs/reference/device/*.md` |
+| Filer, editor and dot editor keys | `docs/reference/device/*.md` (not on the CardputerZero) |
 | A bot and the app it plays | `bots/snake.mjs`, `apps/snake/` |
 | 2432S028: touch buttons and taps on a board | `docs/reference/examples-2432s028/bomb/` |
 | 2432S028: drawing by dragging | `docs/reference/examples-2432s028/paint/` |
 | 2432S028: text entry with the soft keyboard | `docs/reference/examples-2432s028/writer/` |
 | 2432S028: saving data, many files | `docs/reference/examples-2432s028/solitair/` |
 | 2432S028: a calendar or list tool | `docs/reference/examples-2432s028/scheduler/` |
+| CardputerZero: a card game that waits for keys, saving | `docs/reference/examples-cardputerzero/solitair/` |
+| CardputerZero: menus, several screens, a race that plays by itself | `docs/reference/examples-cardputerzero/yonku/` |
+| CardputerZero: a game drawn every frame | `docs/reference/examples-cardputerzero/freekick/` |
 
 ## Check that a method exists
 
@@ -76,8 +94,10 @@ Before you write a call, list the methods of the receiver's class. **If a method
 is not in the list, it does not exist.** Never write one from memory.
 
 Use the MCP server of the device: `picoruby-ti` for the Cardputer,
-`picoruby-ti-2432s028` for the 2432S028. Only the 2432S028's knows `Touch` and
-the window methods of `Display`.
+`picoruby-ti-2432s028` for the 2432S028, `picoruby-ti-cardputerzero` for the
+CardputerZero. Only the 2432S028's knows `Touch` and the window methods of
+`Display`. Only the CardputerZero's knows `Theme` and `Area512Data`, and its
+`Sprite` and `Display` are not the Cardputer's.
 
 | picoruby-ti MCP tool | Use |
 |---|---|
@@ -127,6 +147,11 @@ files first, then the file being edited. Without it they cannot see your own
 classes. Both lists keep the same order.
 
 ### Split by role
+
+On the CardputerZero, skip this section and the next three ("Memory budget",
+"Optimize before you split", "Hand off to another app"): there is no 100 KB
+memory and no `Area512.run_next`. Split the files by role all the same, so
+that each is easy to read.
 
 Each file is compiled on its own, in the same memory the VM uses: 100 KB on the
 Cardputer, 80 KB on the 2432S028. An app grows by adding files to the manifests. Split by role (constants, input,
@@ -247,7 +272,9 @@ Most built-ins need a `require`:
 | `STDIN.raw`, `getch`, `read_nonblock` | `'io/console'` |
 | `GPIO` / `I2C` / `SPI` / `ADC` | `'gpio'` / `'i2c'` / `'spi'` / `'adc'` |
 | `Time` | `'time'` |
-| `Machine`, `SD`, `File`, `Dir`, `Sandbox` | Loaded already |
+| `Machine`, `SD`, `File`, `Dir`, `Sandbox` | Loaded already (on the CardputerZero there is no `SD` or `Dir`) |
+| `Sprite`, `Display`, `Theme` (CardputerZero) | `'area512-zero-sprite'` |
+| `Area512Data` (CardputerZero) | `'area512-zero-data'` |
 
 ### The Cardputer
 
@@ -301,6 +328,74 @@ What is not listed here is as on the Cardputer: drawing, files, `/data`, one VM.
   it, and `run_with_soft_keyboard`, which keeps it open only around a
   `Widget.input` (`writer/files.rb`).
 
+### The CardputerZero
+
+Area512 on the CardputerZero is a desktop on Linux. Each app is a program of
+its own, and its window fills the screen. On the CardputerZero,
+`area512-compile-app` compiles the app's `.rb` files in the order of
+`main.manifest`, and the launcher starts the program it makes.
+
+- The screen is 320x170. `Display.width` and `Display.height` give it.
+- Draw the whole screen into one `Sprite.new(Display.width, Display.height,
+  font_size)` and show it with `sprite.push(0, 0)`, once per frame. `font_size`
+  is 10 (default), 12, 14, 16 or 24, and the font draws Japanese too. Colors
+  are `0xRRGGBB`.
+- `Theme.background_color`, `Theme.text_color`, `Theme.select_color` and the
+  other methods of `Theme` give the colors the person chose for Area512 on the
+  CardputerZero. Draw with them, as the examples do. The emulator has the
+  default colors.
+- There is no `BandedSprite`, `Widget`, `Dot`, `SD`, `Dir`, `Area512`
+  (`Area512.run_next`), dot image or start screen. Check every class with
+  `picoruby-ti-cardputerzero`.
+- The classes of its own, from the `.rbs` files in `area512-zero-app/sig/`
+  (the MCP gives their signatures):
+
+  ```text
+  Sprite.new(width, height, font_size = 10, text_scale = 1)
+  sprite.fill(color)  .pixel(x, y, color)  .line(x0, y0, x1, y1, color)
+  sprite.rect / .fill_rect(x, y, width, height, color)
+  sprite.circle / .fill_circle(x, y, radius, color)
+  sprite.text(x, y, string, color)   top-left at (x, y)
+  sprite.push(x, y, transparent_color = none)   onto the screen
+  sprite.width  .height  .delete
+  Display.width  Display.height  Display.fill_screen(color)
+  Theme.background_color  .outside_color  .border_color  .text_color
+       .title_color  .dim_color  .select_color  .warning_color  .ink_color
+       .lit_line_color  .lit_line_center_color  .glow_color
+  Area512Data.load(name)  Area512Data.save(name, text)
+  ```
+
+- Read keys from `STDIN`, as on the Cardputer: `STDIN.getch` after `STDIN.raw!`
+  when the app waits for a key, or `STDIN.read_nonblock(1)` in a game that keeps
+  moving, with `sleep_ms` between reads. Put the terminal back with
+  `STDIN.cooked!` in an `ensure`. The keys arrive as these bytes:
+
+  ```text
+  a letter or symbol   itself
+  Enter                "\r"
+  Tab                  "\t"
+  Backspace            "\b"
+  Esc                  "\e"
+  up down right left   "\e[A" "\e[B" "\e[C" "\e[D"
+  Ctrl + a letter      its control byte, such as "\x03" for Ctrl+C
+  ```
+
+  Also take `h j k l`, as the examples do. `yonku/key_input.rb` reads both.
+- Give the app a key that quits it, such as `q`. The app ends when its last
+  line returns, and its window closes.
+- Save with `Area512Data.save(name, text)` and read with
+  `Area512Data.load(name)`, which returns `nil` when nothing is saved. `name`
+  is a file name without `/`. The CardputerZero keeps it in
+  `~/.local/share/<app name>`.
+- The VM takes its memory from Linux as any program does, so there is no 100
+  KB limit. The board has about 353 MB for everything it runs.
+- A Ruby error ends the app and closes its window. Its message is not drawn on
+  the screen: in the emulator, read it with `area512 errors`.
+- Constants need no `unless const_defined?` guard: no other app shares the VM.
+- Run the logic tests of "Test the logic without the screen" with
+  `--cardputerzero`: they then run with the CardputerZero's VM settings, and
+  `Display.width` and `Display.height` are 320 and 170.
+
 ### Python
 
 Write Ruby. The MCP covers only Ruby. In the emulator, a built-in called on a
@@ -308,6 +403,8 @@ class with an argument, such as `Display.fill_screen(color)`, raises `TypeError:
 argument has wrong type`.
 
 ## Images
+
+Not on the CardputerZero: draw there with the shapes and text of `Sprite`.
 
 Run these from the project root. Paths are relative to it.
 
@@ -416,6 +513,29 @@ docker compose exec -T emulator-browser-2432s028 area512 drag 40 100 200 100
   There is no `fn`, `shift`, `opt` or `alt`.
 - `key t` in the file list opens the terminal, as tapping `TRM` does.
 
+### The CardputerZero emulator
+
+It runs one app: `area512 run <name>` copies `apps/<name>`, compiles it as
+`area512-compile-app` does on the CardputerZero, and runs it. A compile error
+and a Ruby error are in `area512 errors`.
+
+```sh
+docker compose exec -T emulator-browser-cardputerzero area512 run mygame
+docker compose exec -T emulator-browser-cardputerzero area512 key l space
+docker compose exec -T emulator-browser-cardputerzero area512 type 'hello'
+docker compose exec -T emulator-browser-cardputerzero area512 screenshot
+docker compose exec -T emulator-browser-cardputerzero area512 errors
+```
+
+- `reboot` runs the same app again with the current `apps/`. `run` and
+  `reboot` both empty what the last run saved.
+- `key` has `enter`, `backspace`, `tab`, `space`, `esc`, `up`, `down`, `left`,
+  `right`, characters, and `ctrl+` a letter. There is no `fn`, `shift`, `opt`
+  or `alt`.
+- A bot starts the app with `await emulator.runApp('mygame')`, in place of
+  `compileAndRunApp`.
+- The emulator has no desktop around the app: no launcher and no Mod keys.
+
 ### What the emulator does not have
 
 The emulator has no Bluetooth or app images, and `recv` does nothing. Pins keep what you write
@@ -426,7 +546,9 @@ the device.
 
 Unless the person asks for more, a light check is enough:
 
-1. Compile and run the app. `compile --all` must succeed.
+1. Compile and run the app. `compile --all` must succeed. On the
+   CardputerZero, `area512 run <name>` must print nothing and `area512 errors`
+   must stay empty.
 2. Press the keys of its main action. On the 2432S028, tap its buttons and its
    board instead.
 3. Look at one screenshot, and run `area512 errors`.
@@ -496,7 +618,11 @@ limit and no frames to wait for, so thousands of tries take seconds.
 ```sh
 docker compose build picoruby     # once
 docker compose run --rm picoruby apps/mygame tests/mygame/test_rules.rb
+docker compose run --rm picoruby --cardputerzero apps/mygame tests/mygame/test_rules.rb   # CardputerZero
 ```
+
+On the CardputerZero it first prints "warning: already initialized constant."
+a few times: `machine` is loaded twice. They do not matter.
 
 It loads, as one program: stand-ins for the device's screen, keyboard, card and
 pins (every method does nothing and returns nil), the app's files in the order
@@ -560,3 +686,24 @@ tap `RUN`.
 
 The person can also send an app by themselves from the emulator page in Chrome or
 Edge, under "Send to the device".
+
+### The CardputerZero
+
+The CardputerZero takes apps over the network, with ssh. Area512 must be
+installed on it with `make install-cardputerzero` of area512-zero, which also
+installs `area512-compile-app` there. Its guide has the person set up ssh with
+a key (`ssh-copy-id`).
+
+Ask the person for the user name and the address they log in with, such as
+`user@192.168.1.20`. Then:
+
+```sh
+docker compose run --rm send-cardputerzero user@192.168.1.20 apps/mygame
+```
+
+It copies the app's `.rb` files and `main.manifest` to `~/apps/mygame` on the
+CardputerZero, compiles them there, and links the program into `~/.local/bin`.
+A compile error is printed here. The computer's `~/.ssh` is used for the
+login; without a key, ssh asks for the password. Then tell the person to open
+the launcher (Mod+d, Mod is Alt unless they changed it), type the app's name
+and press Enter.

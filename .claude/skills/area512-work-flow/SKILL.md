@@ -31,7 +31,7 @@ in yourself.
 
 - The name starts with a lower-case letter and has only lower-case letters,
   digits and `_`.
-- The board is `cardputer` or `cyd`.
+- The board is `cardputer`, `cyd` or `cardputerzero`.
 - The genre has text. Fun, Play and Look have at least one line each.
 
 ## 2. Hearing
@@ -152,7 +152,7 @@ Workflow({
   args: {
     definitionPath: "<the file>",
     appName: "<name>",
-    board: "<cardputer or cyd>",
+    board: "<cardputer, cyd or cardputerzero>",
     genre: "<genre>",
     funLines: ["<each Fun line>"],
     playLines: ["<each Play line>"],
@@ -202,5 +202,7 @@ app:
 
 - Cardputer: `docker compose up -d emulator`, then http://localhost:8080
 - cyd: `docker compose up -d emulator-2432s028`, then http://localhost:8081
+- cardputerzero: `docker compose up -d emulator-cardputerzero`, then
+  http://localhost:8082/?app=<name>
 
 Put it on the device only when they ask, as `docs/app-development.md` says.

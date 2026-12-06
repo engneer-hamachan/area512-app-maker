@@ -9,12 +9,13 @@
 //   area512 serial                    Print what the device wrote to its console
 //   area512 errors                    Print errors raised in the page
 //   area512 reboot                    Reload apps/ and boot again
+//   area512 run solitair              Compile and run apps/solitair (CardputerZero)
 //   area512 bot bots/snake.mjs        Run a bot script from the project
 import path from 'node:path';
 
 import { emulator, parseKeyCombination, sendCommand } from './emulator_client.mjs';
 
-const USAGE = 'usage: area512 key|type|tap|drag|screenshot|serial|errors|reboot|bot';
+const USAGE = 'usage: area512 key|type|tap|drag|screenshot|serial|errors|reboot|run|bot';
 
 const DEFAULT_SCREENSHOT_PATH = '/workspace/screenshots/screen.png';
 const WORKSPACE_PATH = '/workspace';
@@ -65,6 +66,8 @@ function runCommand(commandName, commandArguments) {
     case 'errors':
     case 'reboot':
       return sendCommand({ command: commandName });
+    case 'run':
+      return emulator.runApp(commandArguments[0]);
     case 'bot':
       return runBot(commandArguments[0]);
     default:

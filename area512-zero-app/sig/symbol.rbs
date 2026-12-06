@@ -1,0 +1,17 @@
+class Symbol
+  def <=>: (untyped other) -> (Integer | nil)
+
+  def ==: (untyped other) -> bool
+
+  def ===: (untyped other) -> bool
+
+  def id2name: () -> String
+
+  def inspect: () -> String
+
+  def to_s: () -> String
+
+  def to_sym: () -> Symbol
+
+  def self.all_symbols: () -> Array[Symbol]
+end

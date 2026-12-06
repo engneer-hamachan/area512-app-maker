@@ -1,9 +1,10 @@
 # area512-app-maker
 
 You build apps for [Area512](https://github.com/engneer-hamachan/area512), a small
-operating system for the M5Stack Cardputer and the ESP32-2432S028 touch board, from
-a request in plain words. You write the app, run it in the emulator, prove that it
-works, and hand it over for the device.
+operating system for the M5Stack Cardputer and the ESP32-2432S028 touch board, and
+the desktop of the same name on the CardputerZero, from a request in plain words.
+You write the app, run it in the emulator, prove that it works, and hand it over
+for the device.
 
 **Follow [docs/app-development.md](docs/app-development.md) for every app.** It
 has the steps, the emulator commands and everything Area512-specific. Read it
@@ -31,8 +32,9 @@ The person may know nothing about Area512, Ruby or the Cardputer.
 
 - Apps live in `apps/<name>/`. Write them in Ruby.
 - Check every method with the picoruby-ti MCP of the app's device before you call
-  it (`picoruby-ti-2432s028` for the 2432S028), and do not use its `diagnostic`
-  tool. See "Which device" and "Check that a method exists" in the guide.
+  it (`picoruby-ti-2432s028` for the 2432S028, `picoruby-ti-cardputerzero` for
+  the CardputerZero), and do not use its `diagnostic` tool. See "Which device"
+  and "Check that a method exists" in the guide.
   Always use the MCP. If it is not connected, stop and tell the person; do not
   check methods any other way.
 - When an app is written, do a light check and stop: compile it, run it in the
@@ -54,7 +56,8 @@ as a pull request. `apps/` here is ignored by git, so orz-games is where an app 
   orz-games), check that `/home/user/orz-games` is cloned. If the session does not
   have the repository, attach it and clone it.
 - Compile the app first with `docker compose run --rm compiler apps/<name>`, so
-  that its `.mrb` files match the `.rb` files.
+  that its `.mrb` files match the `.rb` files. A CardputerZero app has no `.mrb`
+  files: skip this, and say in its `README.md` that it is for the CardputerZero.
 - Copy `apps/<name>/` to `orz-games/apps/<name>/`: the `.rb` files, the compiled
   `.mrb` files, `main.manifest`, `.a5d` images, `image.h`, data files and a
   `README.md` (what the app is, its keys, what it keeps). Do not copy

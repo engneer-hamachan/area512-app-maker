@@ -1,0 +1,5 @@
+class TrueClass
+  def inspect: () -> String
+
+  def to_s: () -> String
+end

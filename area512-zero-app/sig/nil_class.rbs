@@ -1,0 +1,19 @@
+class NilClass
+  def !: () -> bool
+
+  def ===: (untyped other) -> bool
+
+  def inspect: () -> String
+
+  def nil?: () -> bool
+
+  def to_a: () -> Array[untyped]
+
+  def to_f: () -> Float
+
+  def to_h: () -> Hash[untyped, untyped]
+
+  def to_i: () -> Integer
+
+  def to_s: () -> String
+end

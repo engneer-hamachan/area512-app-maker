@@ -81,6 +81,12 @@ async function compileAndRunApp(appName, compileMilliseconds = 3000) {
   await sleep(APP_START_DELAY_MILLISECONDS);
 }
 
+// Opens the CardputerZero's page with the current apps/, compiles the app and
+// runs it. A compile error is then in `errors`.
+function runApp(appName) {
+  return sendCommand({ command: 'run', appName });
+}
+
 // A touch of the 2432S028's screen, in screen pixels.
 function tap(touchScreenX, touchScreenY) {
   return sendCommand({ command: 'tap', touchScreenX, touchScreenY });
@@ -97,6 +103,7 @@ export const emulator = {
   sleep,
   readScreen,
   compileAndRunApp,
+  runApp,
   tap,
   drag,
   type: (text) => sendCommand({ command: 'type', text }),

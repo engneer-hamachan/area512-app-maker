@@ -16,7 +16,7 @@ name:
 
 ## Board
 
-<!-- cardputer or cyd -->
+<!-- cardputer, cyd or cardputerzero -->
 board:
 
 ## Genre

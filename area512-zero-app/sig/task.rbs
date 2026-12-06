@@ -1,0 +1,65 @@
+class Task
+  def join: () -> self
+
+  def name: () -> String
+
+  def name=: (String name) -> String
+
+  def priority: () -> Integer
+
+  def priority=: (Integer priority) -> Integer
+
+  def raise: (?untyped exception) -> nil
+
+  def resume: () -> self
+
+  def rewind: () -> self
+
+  def run: () -> self
+
+  def status: () -> String
+
+  def suspend: () -> self
+
+  def terminate: () -> self
+
+  def value: () -> untyped
+
+  def self.create: (String bytecode, ?Integer register_count) -> Task
+
+  def self.current: () -> Task
+
+  def self.get: (?String name) -> (Task | nil)
+
+  def self.list: () -> Array[Task]
+
+  def self.name_list: () -> Array[String]
+
+  def self.pass: () -> nil
+end
+
+class Mutex
+  def lock: () -> self
+
+  def locked?: () -> bool
+
+  def owned?: () -> bool
+
+  def try_lock: () -> bool
+
+  def unlock: () -> self
+
+  def self.new: () -> Mutex
+end
+
+class VM
+  def self.tick: () -> Integer
+end
+
+module GC
+  def self.start: () -> nil
+end
+
+module RbConfig
+  def self.ruby: () -> String
+end

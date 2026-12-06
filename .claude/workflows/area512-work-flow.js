@@ -26,8 +26,37 @@ for (const key of ['funLines', 'playLines', 'visualLines']) {
   }
 }
 
+const appName = ARGS.appName
+
+// What the Cardputer and the 2432S028 share: the file manager starts the app,
+// the VM has a fixed memory (100 KB and 80 KB), and a game too large for it is
+// split into apps handed off with Area512.run_next.
+const ARENA_MEMORY_RULE = `For memory, always optimize first, in every app: make the code as small as it can be (content as packed table rows run by a few general methods, compute only what the screen shows now, one copy of shared code, only what the app uses and no debug code in its manifest), measuring the \`.mrb\` sizes after each step. Split into apps only when it still does not fit, and only at a change of scene (title, play, shop, results) where a switch of screen looks natural; never where it would look unnatural, inside one scene (a tap, a move, a play, a choice in a dialog or a panel over the play). Do not force a large game into one app either.`
+const ARENA_BOARD_SETTINGS = {
+  screenDescription: 'The app draws in a 240x135 window.',
+  appStartPlace: 'the file list',
+  canHandOffToAnotherApp: true,
+  printedTextNote: 'What an app prints is drawn on the screen over the game and makes it flicker.',
+  compileAndRunPassCondition: '`compile --all` succeeds, the app starts from the file list, and in every play of a check there is no Ruby error on the screen, no "Out of memory", and `area512 errors` prints nothing.',
+  compileAndRunHowToCheck: 'Compile and run as the guide says, keep a screenshot after the compile, and run `area512 errors` after each play.',
+  serialPassCondition: 'and `area512 serial` taken after every play of a check has no line written by the app.',
+  setupCheck: (commandPrefix) => `\`${commandPrefix} reboot\` and \`${commandPrefix} screenshot\`, then look at screenshots/screen.png with Read and check that the file list is shown.
+Return what you ran and whether the file list was shown.`,
+  checkRunInstruction: 'Compile every app of the plan and run it in the emulator as the goal says, from the file list.',
+  finalPlayStart: 'Compile every app of the plan. From the file list, play',
+  rubyErrorDescription: 'a Ruby error on the screen',
+  memoryPlanSection: `Keep it within the board's screen and memory as the guide gives them. Add a section "Memory plan": the planned apps and files with their estimated \`.mrb\` sizes against the budget, and how content is kept as data so that the code is small. ${ARENA_MEMORY_RULE}`,
+  stopRuleMemory: `${ARENA_MEMORY_RULE} When a screen is slow, draw less per frame.`,
+  reviewGuideSections: '"Split by role", "Memory budget", "Optimize before you split" and "Hand off to another app"',
+  reviewRisks: 'the memory of each app at its largest moment (its files, its tables, and what it builds up over the longest case, such as the deepest stage, the longest game or the most items), the screen that draws the most per frame, and the largest set of content to make',
+  reviewFixOrder: `f${ARENA_MEMORY_RULE.slice(1)} Then make tables smaller, draw less, run a long computation a few steps per launch. Update the "Memory plan" section with the numbers.`,
+  redesignGuideSections: '"Memory budget" and "Hand off to another app"',
+  redesignRule: `${ARENA_MEMORY_RULE} Record the numbers in the "Memory plan" section. For other problems: run a long computation a few steps per launch with its state in a file, draw less per frame, or make a set of content simpler.`,
+}
+
 const BOARD_SETTINGS = {
   cardputer: {
+    ...ARENA_BOARD_SETTINGS,
     deviceColumnName: 'Cardputer',
     emulatorService: 'emulator-browser',
     buildCommand: 'docker compose build',
@@ -36,6 +65,7 @@ const BOARD_SETTINGS = {
     inputDescription: 'keys of the Cardputer keyboard',
   },
   cyd: {
+    ...ARENA_BOARD_SETTINGS,
     deviceColumnName: 'ESP32-2432S028',
     emulatorService: 'emulator-browser-2432s028',
     buildCommand: 'docker compose build emulator-2432s028 emulator-browser-2432s028 picoruby-ti-mcp-2432s028',
@@ -43,14 +73,44 @@ const BOARD_SETTINGS = {
     mcpServerName: 'picoruby-ti-2432s028',
     inputDescription: 'touch buttons right of the window and taps on the board',
   },
+  // Each app is a program of its own that `area512 run` compiles and starts,
+  // its VM takes memory from Linux without a fixed limit, and there is no
+  // Area512.run_next: a game is one app.
+  cardputerzero: {
+    deviceColumnName: 'CardputerZero',
+    emulatorService: 'emulator-browser-cardputerzero',
+    buildCommand: 'docker compose build emulator-cardputerzero emulator-browser-cardputerzero picoruby-ti-mcp-cardputerzero picoruby',
+    startCommand: 'docker compose up -d emulator-browser-cardputerzero',
+    mcpServerName: 'picoruby-ti-cardputerzero',
+    inputDescription: 'keys of the CardputerZero keyboard',
+    screenDescription: 'The app fills a 320x170 screen.',
+    appStartPlace: `the start of the app (\`area512 run ${appName}\`)`,
+    canHandOffToAnotherApp: false,
+    printedTextNote: 'On the CardputerZero what an app prints is not drawn on the screen, but it is debug output left in the app.',
+    compileAndRunPassCondition: `\`area512 run ${appName}\` prints nothing and the app starts, and in every play of a check \`area512 errors\` prints nothing.`,
+    compileAndRunHowToCheck: `Run the app with \`area512 run ${appName}\`, keep a screenshot after it starts, and run \`area512 errors\` after each play.`,
+    serialPassCondition: 'and `area512 serial` taken after every play of a check has no line written by the app. Its first line, the path of the program the compile wrote, comes from the compile, not from the app.',
+    // reboot opens the last app run again, so its errors may be an old app's.
+    setupCheck: (commandPrefix) => `\`${commandPrefix} reboot\`, and check that it prints nothing.
+Return what you ran and what it printed.`,
+    checkRunInstruction: `Run the app in the emulator with \`area512 run ${appName}\` as the goal says.`,
+    finalPlayStart: `Run the app with \`area512 run ${appName}\` and play`,
+    rubyErrorDescription: 'a Ruby error (in `area512 errors`)',
+    memoryPlanSection: 'Keep it within the board\'s screen as the guide gives it. Add a section "Memory plan": the one app and its files by role. The CardputerZero has no 100 KB limit and no Area512.run_next (see "The CardputerZero" in the guide): the whole game is one app in its folder.',
+    stopRuleMemory: 'The whole game stays one app. When a screen is slow, draw less per frame.',
+    reviewGuideSections: '"The CardputerZero"',
+    reviewRisks: 'the screen that draws the most per frame, what the app builds up over the longest case (such as the deepest stage, the longest game or the most items), and the largest set of content to make',
+    reviewFixOrder: 'draw less per frame, make tables smaller, spread a long computation over frames. The whole game stays one app.',
+    redesignGuideSections: '"The CardputerZero"',
+    redesignRule: 'The whole game stays one app. Draw less per frame, spread a long computation over frames, or make a set of content simpler.',
+  },
 }
 
 const boardSettings = BOARD_SETTINGS[ARGS.board]
 if (!boardSettings) {
-  throw new Error(`board must be cardputer or cyd: ${JSON.stringify(ARGS.board)}`)
+  throw new Error(`board must be cardputer, cyd or cardputerzero: ${JSON.stringify(ARGS.board)}`)
 }
 
-const appName = ARGS.appName
 const appDirectory = `apps/${appName}`
 const runDirectory = `workflow-runs/${appName}`
 const referenceDirectory = `${runDirectory}/references`
@@ -75,15 +135,15 @@ const BUILT_IN_CRITERIA = [
     lineId: 'B',
     kind: 'game',
     checkedBy: 'screen',
-    passCondition: '`compile --all` succeeds, the app starts from the file list, and in every play of a check there is no Ruby error on the screen, no "Out of memory", and `area512 errors` prints nothing.',
-    howToCheck: 'Compile and run as the guide says, keep a screenshot after the compile, and run `area512 errors` after each play.',
+    passCondition: boardSettings.compileAndRunPassCondition,
+    howToCheck: boardSettings.compileAndRunHowToCheck,
   },
   {
     criterionId: 'B2',
     lineId: 'B',
     kind: 'game',
     checkedBy: 'screen',
-    passCondition: `No file in \`${appDirectory}/\` calls \`puts\`, \`print\`, \`p\`, \`pp\` or \`printf\`, and \`area512 serial\` taken after every play of a check has no line written by the app. No debug or test output is left in the app.`,
+    passCondition: `No file in \`${appDirectory}/\` calls \`puts\`, \`print\`, \`p\`, \`pp\` or \`printf\`, ${boardSettings.serialPassCondition} No debug or test output is left in the app.`,
     howToCheck: `Run \`grep -nE '(^|[^a-z_.])(puts|print|printf|pp|p)( |\\(|$)' ${appDirectory}/*.rb\` and keep its output, and run \`area512 serial\` after each play and keep its output.`,
   },
   {
@@ -104,14 +164,15 @@ const BUILT_IN_CRITERIA = [
     passCondition: 'Nothing on any screen looks unnatural. Judge every screenshot as a person who knows the real thing the game shows would see it at first glance; any one thing that looks odd, wrong or out of place fails, however well every other criterion passes. This covers, among others: what is nearer the viewer drawn behind what is farther, or not lower and larger; sizes that do not shrink with distance by one rule; objects where they could not be in reality or in the rules (a ball not where the player is about to touch it, feet off the ground, things floating, sinking into or passing through each other); light, shadows, proportions or colors that disagree; motion that jumps, stops or bends where nothing makes it; text or parts that overlap, are cut off or cover what matters. The ball drawn farther away than a kicker seen from behind, when it should lie in front of the kicker\'s feet, is one example, not the whole rule.',
     howToCheck: 'No own capture: the checker looks at every enlarged screenshot and every burst contact sheet it took, and lists each thing that looks unnatural.',
   },
-  {
+  // Only where a game can be split into apps.
+  ...(boardSettings.canHandOffToAnotherApp ? [{
     criterionId: 'B5',
     lineId: 'B',
     kind: 'game',
     checkedBy: 'screen',
     passCondition: 'The plan\'s "Memory plan" shows the code was made as small as it can be before any split. Apps switch only at a change of scene (for example title, play, shop, results). No action of the player inside one scene (a tap, a move, a play, a choice in a dialog or a panel over the play) switches apps: the file manager never shows between such an action and its result. Every app keeps the same window place and button layout.',
     howToCheck: 'In the emulator, on every screen do every action once and take a burst of screenshots right after it; the file manager, its list or its frame must not appear in any frame. When the next scene starts, compare the window place and the button row with the last scene.',
-  },
+  }] : []),
 ]
 
 const COMMON_RULES = `You are one step of an unattended workflow that makes the Area512 app \`${appName}\` for the ${boardSettings.deviceColumnName}.
@@ -123,7 +184,7 @@ const COMMON_RULES = `You are one step of an unattended workflow that makes the 
 - Give every command that can take more than a minute (a test, a bot run, a build, a wait) its own \`timeout\`, and set the Bash tool's timeout parameter longer than it (up to 600000 ms), so that the command runs to its end in one call. The Bash tool stops a command after 2 minutes when that parameter is not set; never let it stop a command and then wait for the same command again in another call.
 - To wait for a process you started in the background, wait on its PID (\`while kill -0 <pid>\`) or on a line it writes when it ends. Never wait with \`pgrep -f <text>\` or \`pkill -f\`: the text is also in your own command, so it matches itself and waits until the timeout.
 - The definition is \`${ARGS.definitionPath}\`. Work files go in \`${runDirectory}/\`.
-- The app must never print: no \`puts\`, \`print\`, \`p\`, \`pp\` or \`printf\`, for debugging, for logging or for test evidence. What an app prints is drawn on the screen over the game and makes it flicker. Evidence comes from the screen (screenshots and the bot's \`readScreen\`), and for criteria checked by a logic test, from the output of that test. Logic tests run outside the app and may print; the app never does.
+- The app must never print: no \`puts\`, \`print\`, \`p\`, \`pp\` or \`printf\`, for debugging, for logging or for test evidence. ${boardSettings.printedTextNote} Evidence comes from the screen (screenshots and the bot's \`readScreen\`), and for criteria checked by a logic test, from the output of that test. Logic tests run outside the app and may print; the app never does.
 - Nothing may flicker within one screen of the app. Text and parts that should stay on a screen are drawn every frame, in the same place.
 - An unnatural look is a fail, never a detail. Whatever a person who knows the real thing would find odd at first glance on any screen (what is in front of what, sizes against distance, where things stand and what touches what, light and proportions, motion, overlapping or cut-off text) fails the criterion of that screen (and B4, where B4 is judged), even when the pass condition is otherwise met.`
 
@@ -289,7 +350,7 @@ const BUILD_STAGES = [
   {
     key: 'skeleton',
     title: 'every screen, end to end, with plain shapes',
-    goal: 'Every app and every screen of the plan exists and works with plain stand-ins (rectangles, plain text) instead of art. In the emulator, one whole play runs from the file list through every screen of the plan to the end of a play and back to the first screen, including the longest case the game allows (the deepest stage, the longest game, the most items), with no Ruby error, no "Out of memory" and nothing from `area512 errors`. The rules and numbers are those of the plan as they are; nothing is tuned.',
+    goal: `Every app and every screen of the plan exists and works with plain stand-ins (rectangles, plain text) instead of art. In the emulator, one whole play runs from ${boardSettings.appStartPlace} through every screen of the plan to the end of a play and back to the first screen, including the longest case the game allows (the deepest stage, the longest game, the most items), with no Ruby error, no "Out of memory" and nothing from \`area512 errors\`. The rules and numbers are those of the plan as they are; nothing is tuned.`,
   },
   {
     key: 'content',
@@ -367,7 +428,7 @@ const FINAL_CHECK_SCHEMA = {
   properties: {
     status: { type: 'string', enum: ['done', 'blocked'], description: 'blocked: a fatal bug resisted two attempts or the watchdog asked you to stop' },
     blockedOn: { type: 'string' },
-    playable: { type: 'boolean', description: 'Whether a person can now play the whole game from the file list to the end and back, with nothing that stops the play' },
+    playable: { type: 'boolean', description: `Whether a person can now play the whole game from ${boardSettings.appStartPlace} to the end and back, with nothing that stops the play` },
     fatalBugsFixed: { type: 'array', items: { type: 'string' }, description: 'Each fatal bug found and fixed: what happened, and what was changed' },
     fatalBugsLeft: { type: 'array', items: { type: 'string' }, description: 'Each fatal bug found and not fixed, with what was seen' },
     notes: { type: 'string' },
@@ -375,7 +436,7 @@ const FINAL_CHECK_SCHEMA = {
 }
 
 const STOP_RULE = `- When something resists two attempts (the same error, a crash, a check that keeps failing), stop. Do not search for its root cause, do not write probe apps to narrow it down, and do not keep trying variants. Return status "blocked" with what fails, what you saw and the two things you tried. A fresh agent will change the design to avoid it.
-- Prefer a change of structure to a hunt for a cause. For memory, always optimize first, in every app: make the code as small as it can be (content as packed table rows run by a few general methods, compute only what the screen shows now, one copy of shared code, only what the app uses and no debug code in its manifest), measuring the \`.mrb\` sizes after each step. Split into apps only when it still does not fit, and only at a change of scene (title, play, shop, results) where a switch of screen looks natural; never where it would look unnatural, inside one scene (a tap, a move, a play, a choice in a dialog or a panel over the play). Do not force a large game into one app either. When a screen is slow, draw less per frame.
+- Prefer a change of structure to a hunt for a cause. ${boardSettings.stopRuleMemory}
 - Work only toward the goal of your step. Do not start the work of a later stage.`
 
 function planPrompt(missingLineIds) {
@@ -389,7 +450,7 @@ Design the game and fix the pass conditions the builders and checkers will use. 
 Genre: ${ARGS.genre}
 Controls: ${boardSettings.inputDescription}.
 ${missingNote}
-1. Read the definition and docs/app-development.md. Write \`${runDirectory}/plan.md\`: the rules, what is on each screen, the controls, how a game ends and what is kept after quitting. Keep it within the board's screen and memory as the guide gives them. Add a section "Memory plan": the planned apps and files with their estimated \`.mrb\` sizes against the budget, and how content is kept as data so that the code is small. For memory, always optimize first, in every app: make the code as small as it can be (content as packed table rows run by a few general methods, compute only what the screen shows now, one copy of shared code, only what the app uses and no debug code in its manifest), measuring the \`.mrb\` sizes after each step. Split into apps only when it still does not fit, and only at a change of scene (title, play, shop, results) where a switch of screen looks natural; never where it would look unnatural, inside one scene (a tap, a move, a play, a choice in a dialog or a panel over the play). Do not force a large game into one app either. Add a section "Blinking" that lists each item that blinks by design, and why that kind of game has it; write "none" when nothing does.
+1. Read the definition and docs/app-development.md. Write \`${runDirectory}/plan.md\`: the rules, what is on each screen, the controls, how a game ends and what is kept after quitting. ${boardSettings.memoryPlanSection} Add a section "Blinking" that lists each item that blinks by design, and why that kind of game has it; write "none" when nothing does.
 2. For every line below, write one or more criteria with:
    - checkedBy: "logic" or "screen". See "Test the logic without the screen" in the guide.
      - logic: what the rules and numbers of the game decide, above all what needs many tries to show: random setups and their ranges, odds, physics results, what an opponent decides, difficulty from stage to stage, scores, which choice or strategy pays off over many tries. A logic test runs the app's own code many times, as fast as the VM can, without the screen.
@@ -411,7 +472,7 @@ const referencesPrompt = `${COMMON_RULES}
 Find reference images on the web for the look of this game, so that the builders and the checkers have something concrete to match. Do not use the emulator.
 
 Genre: ${ARGS.genre}
-The app draws in a 240x135 window.
+${boardSettings.screenDescription}
 Look lines:
 ${describeLines(visualLineEntries)}
 
@@ -427,10 +488,10 @@ const planReviewPrompt = `${COMMON_RULES}
 
 Review \`${runDirectory}/plan.md\` before any app code is written, and change the plan where it will not hold on the device. You may use the emulator. Write only in \`${runDirectory}/\`; probes go in \`${runDirectory}/probes/\` and are copied to \`apps/<probe name>/\` only while they run, then removed from \`apps/\`.
 
-1. Read docs/app-development.md (above all "Split by role", "Memory budget", "Optimize before you split" and "Hand off to another app") and plan.md.
-2. List the risks: the parts of the plan most likely to fail on the device or to take long to build. Always consider: the memory of each app at its largest moment (its files, its tables, and what it builds up over the longest case, such as the deepest stage, the longest game or the most items), the screen that draws the most per frame, and the largest set of content to make.
+1. Read docs/app-development.md (above all ${boardSettings.reviewGuideSections}) and plan.md.
+2. List the risks: the parts of the plan most likely to fail on the device or to take long to build. Always consider: ${boardSettings.reviewRisks}.
 3. For at most 3 risks the guide does not settle by itself, make a small probe that reproduces only the risky part (for example, the app's longest loop with empty steps, building up what the real one builds up) and run it in the emulator once. Each probe takes at most 10 minutes. Record what happened.
-4. For every risk that is not ok, change plan.md so that it holds, in this order: for memory, always optimize first, in every app: make the code as small as it can be (content as packed table rows run by a few general methods, compute only what the screen shows now, one copy of shared code, only what the app uses and no debug code in its manifest), measuring the \`.mrb\` sizes after each step. Split into apps only when it still does not fit, and only at a change of scene (title, play, shop, results) where a switch of screen looks natural; never where it would look unnatural, inside one scene (a tap, a move, a play, a choice in a dialog or a panel over the play). Do not force a large game into one app either. Then make tables smaller, draw less, run a long computation a few steps per launch. Update the "Memory plan" section with the numbers. Write each change under a heading "Plan review" in plan.md. Do not change the rules of the game or the pass conditions.`
+4. For every risk that is not ok, change plan.md so that it holds, in this order: ${boardSettings.reviewFixOrder} Write each change under a heading "Plan review" in plan.md. Do not change the rules of the game or the pass conditions.`
 
 function stagePrompt(stage, criteria, references, planSummary, attempt) {
   const retryNote = attempt.lastCheck
@@ -468,7 +529,7 @@ Check whether stage "${stage.title}" of the app in \`${appDirectory}/\` reached 
 
 Goal: ${stage.goal}
 
-- Compile every app of the plan and run it in the emulator as the goal says, from the file list. Take screenshots of what the goal names and look at them with Read. Run \`area512 errors\` after the play.
+- ${boardSettings.checkRunInstruction} Take screenshots of what the goal names and look at them with Read. Run \`area512 errors\` after the play.
 - To see a long or late case without waiting through it, use a switch for checks only that the plan names, or a save that starts there.
 - Pass only when everything the goal names was seen working. When it fails, say concretely what is missing or broken, with the screenshot paths.
 - Finish within 15 minutes.`
@@ -480,7 +541,7 @@ function redesignPrompt(stage, blockedOn) {
 The builder of stage "${stage.title}" of the app in \`${appDirectory}/\` is blocked:
 ${blockedOn}
 
-Change the design so that the problem is avoided, not explained. Do not search for its root cause and do not write probes. Read docs/app-development.md (above all "Memory budget" and "Hand off to another app") and \`${runDirectory}/plan.md\`, then choose the change of structure that makes the problem impossible. For memory, always optimize first, in every app: make the code as small as it can be (content as packed table rows run by a few general methods, compute only what the screen shows now, one copy of shared code, only what the app uses and no debug code in its manifest), measuring the \`.mrb\` sizes after each step. Split into apps only when it still does not fit, and only at a change of scene (title, play, shop, results) where a switch of screen looks natural; never where it would look unnatural, inside one scene (a tap, a move, a play, a choice in a dialog or a panel over the play). Do not force a large game into one app either. Record the numbers in the "Memory plan" section. For other problems: run a long computation a few steps per launch with its state in a file, draw less per frame, or make a set of content simpler. Keep the rules of the game and the pass conditions.
+Change the design so that the problem is avoided, not explained. Do not search for its root cause and do not write probes. Read docs/app-development.md (above all ${boardSettings.redesignGuideSections}) and \`${runDirectory}/plan.md\`, then choose the change of structure that makes the problem impossible. ${boardSettings.redesignRule} Keep the rules of the game and the pass conditions.
 
 Write the change in plan.md under the heading "Redesign: ${stage.key}", as instructions the builder can follow. Do not change \`apps/\`.`
 }
@@ -526,10 +587,10 @@ Play the finished app in \`${appDirectory}/\` (and its other apps, each in a fol
 
 Plan: ${planSummary}
 
-1. Compile every app of the plan. From the file list, play the whole game: every screen of the plan, one whole play to its end (and, with a switch for checks only or a save that starts there, the longest case and the ending), then back to the first screen; quit and start again, and check that what is kept is still there. Run \`area512 errors\` and \`area512 serial\` after the play.
-2. A fatal bug is one that stops a person from playing: a Ruby error on the screen, "Out of memory" or a crash, a black or frozen screen, a screen that keys cannot leave, a play that never ends, a save that is lost or broken, or a main action of the plan that does nothing. Nothing else is fatal: not the look, the wording, the layout, the balance or the speed.
+1. ${boardSettings.finalPlayStart} the whole game: every screen of the plan, one whole play to its end (and, with a switch for checks only or a save that starts there, the longest case and the ending), then back to the first screen; quit and start again, and check that what is kept is still there. Run \`area512 errors\` and \`area512 serial\` after the play.
+2. A fatal bug is one that stops a person from playing: ${boardSettings.rubyErrorDescription}, "Out of memory" or a crash, a black or frozen screen, a screen that keys cannot leave, a play that never ends, a save that is lost or broken, or a main action of the plan that does nothing. Nothing else is fatal: not the look, the wording, the layout, the balance or the speed.
 3. Fix each fatal bug with the smallest change that makes the game playable, then play that part again to see it fixed. Change nothing that is not part of a fatal bug.
-4. Play the whole game once more from the file list after the last fix.
+4. Play the whole game once more from ${boardSettings.appStartPlace} after the last fix.
 
 ${STOP_RULE}
 - Check every method with the MCP before you call it. Keep each file the size the guide gives.
@@ -581,8 +642,7 @@ let state
 Get the tools of this board running. Do nothing else.
 1. \`${boardSettings.buildCommand}\` (the first build takes several minutes; give the command a long timeout and run it again if it times out).
 2. \`${boardSettings.startCommand}\`
-3. \`${emulatorCommandPrefix} reboot\` and \`${emulatorCommandPrefix} screenshot\`, then look at screenshots/screen.png with Read and check that the file list is shown.
-Return what you ran and whether the file list was shown.`, { label: 'setup', phase: 'Setup' })
+3. ${boardSettings.setupCheck(emulatorCommandPrefix)}`, { label: 'setup', phase: 'Setup' })
 
   const [plan, referenceSearch] = await parallel([
     () => makeCriteria(),

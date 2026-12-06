@@ -1,0 +1,1 @@
+YonkuGame.new.run

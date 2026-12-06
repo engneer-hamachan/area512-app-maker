@@ -1,0 +1,27 @@
+# The colors of the compositor's ~/.config/area512-hyperland/config.ini, as
+# 0xRRGGBB.
+class Theme
+  def self.background_color: () -> Integer
+
+  def self.outside_color: () -> Integer
+
+  def self.border_color: () -> Integer
+
+  def self.text_color: () -> Integer
+
+  def self.title_color: () -> Integer
+
+  def self.dim_color: () -> Integer
+
+  def self.select_color: () -> Integer
+
+  def self.warning_color: () -> Integer
+
+  def self.ink_color: () -> Integer
+
+  def self.lit_line_color: () -> Integer
+
+  def self.lit_line_center_color: () -> Integer
+
+  def self.glow_color: () -> Integer
+end

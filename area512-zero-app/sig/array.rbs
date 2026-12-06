@@ -1,0 +1,125 @@
+class Array
+  include Enumerable
+
+  def []=: (Integer index, untyped value) -> untyped
+         | (Integer start, Integer length, untyped value) -> untyped
+
+  def []: (Integer index) -> untyped
+        | (Integer start, Integer length) -> (Array[untyped] | nil)
+
+  def &: (Array[untyped] other) -> Array[untyped]
+
+  def +: (Array[untyped] other) -> Array[untyped]
+
+  def -: (Array[untyped] other) -> Array[untyped]
+
+  # Append an element and return the array
+  def <<: (untyped object) -> self
+
+  def push: (*untyped objects) -> self
+
+  def all?: (*untyped patterns) -> bool
+          | (*untyped patterns) { (untyped element) -> untyped } -> bool
+
+  def any?: (*untyped patterns) -> bool
+          | (*untyped patterns) { (untyped element) -> untyped } -> bool
+
+  def none?: () -> bool
+           | () { (untyped element) -> untyped } -> bool
+
+  def at: (Integer index) -> untyped
+
+  def clear: () -> self
+
+  def collect!: () { (untyped element) -> untyped } -> self
+
+  def map!: () { (untyped element) -> untyped } -> self
+
+  def count: () -> Integer
+
+  def delete_at: (Integer index) -> untyped
+
+  def delete_if: () { (untyped element) -> untyped } -> self
+
+  # Elements not in any of the other arrays
+  def difference: (*Array[untyped] others) -> Array[untyped]
+
+  def dup: () -> Array[untyped]
+
+  def each: () { (untyped element) -> untyped } -> self
+
+  def each_index: () { (Integer index) -> untyped } -> self
+
+  def empty?: () -> bool
+
+  def filter: () { (untyped element) -> untyped } -> Array[untyped]
+
+  def filter!: () { (untyped element) -> untyped } -> (self | nil)
+
+  def select: () { (untyped element) -> untyped } -> Array[untyped]
+
+  def select!: () { (untyped element) -> untyped } -> (self | nil)
+
+  def find_index: (untyped object) -> (Integer | nil)
+                | () { (untyped element) -> untyped } -> (Integer | nil)
+
+  def index: (untyped object) -> (Integer | nil)
+           | () { (untyped element) -> untyped } -> (Integer | nil)
+
+  def first: () -> untyped
+
+  def include?: (untyped object) -> bool
+
+  def inspect: () -> String
+
+  def to_s: () -> String
+
+  def join: (?String separator) -> String
+
+  def last: () -> untyped
+
+  def length: () -> Integer
+
+  def size: () -> Integer
+
+  def max: () -> untyped
+         | () { (untyped left, untyped right) -> untyped } -> untyped
+
+  def min: () -> untyped
+         | () { (untyped left, untyped right) -> untyped } -> untyped
+
+  # [min, max]
+  def minmax: () -> Array[untyped]
+
+  def pop: () -> untyped
+         | (Integer count) -> Array[untyped]
+
+  def reject: () { (untyped element) -> untyped } -> Array[untyped]
+
+  def reject!: () { (untyped element) -> untyped } -> (self | nil)
+
+  def reverse: () -> Array[untyped]
+
+  def reverse!: () -> self
+
+  def reverse_each: () { (untyped element) -> untyped } -> self
+
+  def shift: () -> untyped
+           | (Integer count) -> Array[untyped]
+
+  def sort: () -> Array[untyped]
+          | () { (untyped left, untyped right) -> untyped } -> Array[untyped]
+
+  def sort!: () -> self
+           | () { (untyped left, untyped right) -> untyped } -> self
+
+  def uniq: () -> Array[untyped]
+
+  def uniq!: () -> (self | nil)
+
+  def unshift: (*untyped objects) -> self
+
+  def |: (Array[untyped] other) -> Array[untyped]
+
+  def self.new: (?Integer size, ?untyped object) -> Array[untyped]
+end

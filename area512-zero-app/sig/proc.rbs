@@ -1,0 +1,6 @@
+class Proc
+  # Call Proc
+  def call: (*untyped arguments) -> untyped
+
+  def self.new: () { (*untyped arguments) -> untyped } -> Proc
+end

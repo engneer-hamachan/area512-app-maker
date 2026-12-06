@@ -7,6 +7,10 @@
     "picoruby-ti-2432s028": {
       "command": "sh",
       "args": [".claude/hooks/mcp-picoruby-ti.sh", "picoruby-ti-mcp-2432s028"]
+    },
+    "picoruby-ti-cardputerzero": {
+      "command": "sh",
+      "args": [".claude/hooks/mcp-picoruby-ti.sh", "picoruby-ti-mcp-cardputerzero"]
     }
   }
 }

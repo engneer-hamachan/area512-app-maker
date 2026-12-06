@@ -35,3 +35,16 @@ class GPIO < LogicTestStandIn; end
 class I2C < LogicTestStandIn; end
 class SPI < LogicTestStandIn; end
 class ADC < LogicTestStandIn; end
+# The CardputerZero's own classes.
+class Theme < LogicTestStandIn; end
+
+# Defined, as Kernel#load would answer Area512Data.load. Nothing is saved.
+class Area512Data < LogicTestStandIn
+  def self.load(data_name)
+    nil
+  end
+
+  def self.save(data_name, text)
+    nil
+  end
+end

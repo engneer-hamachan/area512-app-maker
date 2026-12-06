@@ -1,0 +1,37 @@
+class Sprite
+  # Width in pixels
+  def width: () -> Integer
+
+  # Height in pixels
+  def height: () -> Integer
+
+  # Fill the whole sprite with a 0xRRGGBB color
+  def fill: (Integer color) -> Sprite
+
+  def pixel: (Integer x, Integer y, Integer color) -> Sprite
+
+  def line: (Integer x0, Integer y0, Integer x1, Integer y1, Integer color) -> Sprite
+
+  # Outline of a rectangle
+  def rect: (Integer x, Integer y, Integer width, Integer height, Integer color) -> Sprite
+
+  def fill_rect: (Integer x, Integer y, Integer width, Integer height, Integer color) -> Sprite
+
+  # Outline of a circle
+  def circle: (Integer x, Integer y, Integer radius, Integer color) -> Sprite
+
+  def fill_circle: (Integer x, Integer y, Integer radius, Integer color) -> Sprite
+
+  # Text with its top-left at (x, y), in the sprite's font; efont draws Japanese too
+  def text: (Integer x, Integer y, String string, Integer color) -> Sprite
+
+  # Draw the sprite on the screen at (x, y), leaving out transparent_color if given
+  def push: (Integer x, Integer y, ?Integer transparent_color) -> Sprite
+
+  # Free the sprite's pixels now
+  def delete: () -> nil
+
+  # An off-screen sprite; font_size is 10 (default), 12, 14, 16 or 24, and
+  # text draws each glyph text_scale (default 1) times as wide and tall
+  def self.new: (Integer width, Integer height, ?Integer font_size, ?Integer text_scale) -> Sprite
+end

@@ -1,0 +1,48 @@
+module Kernel
+  def `: (String command) -> String
+
+  def caller: (?Integer start, ?Integer length) -> Array[String]
+
+  def exit: (?Integer status) -> void
+
+  def getc: () -> (String | nil)
+
+  def gets: () -> (String | nil)
+
+  def load: (String path) -> bool
+
+  def open: (String file, ?String mode) -> IO
+          | [T] (String file, ?String mode) { (IO file) -> T } -> T
+
+  # Inspect and output object
+  def p: (*untyped objects) -> untyped
+
+  # Output object
+  def print: (*untyped objects) -> nil
+
+  def printf: (String format, *untyped arguments) -> nil
+
+  # Output object with newline
+  def puts: (*untyped objects) -> nil
+
+  # A random Integer below max, or any when max is 0
+  def rand: (?Integer max) -> Integer
+
+  def require: (String name) -> bool
+
+  # The yield keyword, typed for picoruby-ti
+  def yield: (*untyped arguments) -> untyped
+
+  # The -> lambda literal, typed for picoruby-ti
+  def `->`: (untyped argument) { (untyped block_argument) -> untyped } -> Proc
+
+  private def extern: (String path, ?bool force) -> (bool | nil)
+
+  private def load_file: (String path) -> bool
+
+  private def load_paths: (String name) -> Array[String]
+
+  private def require_file: (String name) -> bool
+
+  private def required?: (String name) -> bool
+end

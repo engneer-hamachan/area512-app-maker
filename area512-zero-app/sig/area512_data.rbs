@@ -1,0 +1,10 @@
+# Text an app keeps between runs, in a file of
+# ~/.local/share/<app name> (or $XDG_DATA_HOME/<app name>) named data_name.
+# data_name is a file name: it cannot hold a /.
+class Area512Data
+  # The text saved under data_name, or nil when none is
+  def self.load: (String data_name) -> (String | nil)
+
+  # Keep text under data_name, in place of what was saved before
+  def self.save: (String data_name, String text) -> nil
+end

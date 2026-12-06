@@ -1,0 +1,50 @@
+class Hash
+  include Enumerable
+
+  def ==: (untyped other) -> bool
+
+  def []: (untyped key) -> untyped
+
+  def []=: (untyped key, untyped value) -> untyped
+
+  def clear: () -> self
+
+  def count: () -> Integer
+
+  def delete: (untyped key) -> untyped
+
+  def dup: () -> Hash[untyped, untyped]
+
+  def each: () { (untyped key, untyped value) -> untyped } -> self
+
+  def empty?: () -> bool
+
+  # The value of key; default when absent, or KeyError without a default
+  def fetch: (untyped key, ?untyped default) -> untyped
+
+  def has_key?: (untyped key) -> bool
+
+  def has_value?: (untyped value) -> bool
+
+  def inspect: () -> String
+
+  def to_s: () -> String
+
+  def key: (untyped value) -> untyped
+
+  def keys: () -> Array[untyped]
+
+  def length: () -> Integer
+
+  def size: () -> Integer
+
+  def merge: (Hash[untyped, untyped] other) -> Hash[untyped, untyped]
+
+  def merge!: (Hash[untyped, untyped] other) -> self
+
+  def to_h: () -> self
+
+  def values: () -> Array[untyped]
+
+  def self.new: () -> Hash[untyped, untyped]
+end

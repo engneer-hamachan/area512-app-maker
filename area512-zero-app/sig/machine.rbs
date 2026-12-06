@@ -1,0 +1,44 @@
+module Machine
+  def self.board_millis: () -> Integer
+
+  def self.busy_wait_ms: (Integer milliseconds) -> Integer
+
+  def self.bootsel_pressed?: () -> bool
+
+  # Raise Interrupt or SignalException for a Ctrl-C or Ctrl-Z typed in cooked mode
+  def self.check_signal: () -> void
+
+  def self.debug_puts: (String string) -> nil
+
+  def self.deep_sleep: (Integer gpio_pin, bool edge, bool high) -> Integer
+
+  def self.delay_ms: (Integer milliseconds) -> Integer
+
+  def self.exit: (?Integer status) -> void
+
+  def self.pop_signal_self_manage: () -> bool
+
+  def self.posix?: () -> bool
+
+  def self.read_memory: (Integer address, Integer size) -> String
+
+  def self.reboot: (?Integer wait_milliseconds) -> nil
+
+  def self.signal_self_manage: () -> void
+
+  def self.sleep: ((Integer | Float) seconds) -> Integer
+
+  def self.stack_usage: () -> (Integer | nil)
+
+  def self.tud_mounted?: () -> bool
+
+  def self.tud_task: () -> void
+
+  def self.unique_id: () -> (String | nil)
+
+  def self.uptime_formatted: () -> String
+
+  def self.uptime_us: () -> Integer
+
+  def self.wifi_available?: () -> bool
+end

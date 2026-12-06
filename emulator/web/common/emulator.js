@@ -109,7 +109,9 @@ async function fetchProjectApps() {
 
   try {
     const response = await fetch('/apps.json');
-    const appFilePaths = await response.json();
+    // The CardputerZero's page loads only the folder of the app it runs.
+    const appFilePaths = (await response.json())
+      .filter((appFilePath) => boardInput.isAppFileToLoad?.(appFilePath) ?? true);
 
     Module.FS.mkdirTree(PROJECT_APPS_PATH);
 
@@ -138,6 +140,8 @@ var Module = {
     requestAnimationFrame(drawFrame);
     canvas.focus();
   },
+  // What the board adds, such as the CardputerZero's app name and stdin.
+  ...boardInput.moduleSettings,
 };
 
 document.getElementById('reload').addEventListener('click', () => location.reload());
