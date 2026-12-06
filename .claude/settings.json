@@ -14,7 +14,9 @@
     ],
     "deny": [
       "mcp__picoruby-ti__diagnostic",
-      "mcp__picoruby-ti-2432s028__diagnostic"
+      "mcp__picoruby-ti-2432s028__diagnostic",
+      "Bash(rake)",
+      "Bash(rake:*)"
     ]
   },
   "hooks": {
