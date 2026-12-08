@@ -30,8 +30,30 @@ const KEY_NAMES_BY_BROWSER_KEY = {
   ArrowUp: 'up', ArrowDown: 'down', ArrowRight: 'right', ArrowLeft: 'left',
 };
 
+const KEYBOARD_KEY_NAMES_BY_BROWSER_KEY = {
+  ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
+  ' ': 'space', Enter: 'return', Escape: 'escape', Tab: 'tab', Backspace: 'backspace',
+};
+
 function pushKeyBytes(keyBytes) {
   Module.ccall('area512_zero_emulator_push_key_bytes', null, ['string'], [keyBytes]);
+}
+
+function storeIsKeyPressed(keyboardKeyName, isKeyPressed) {
+  Module.ccall(
+    'area512_zero_emulator_store_is_key_pressed',
+    null,
+    ['string', 'boolean'],
+    [keyboardKeyName, isKeyPressed],
+  );
+}
+
+function findKeyboardKeyNameOfBrowserKey(event) {
+  if (event.key in KEYBOARD_KEY_NAMES_BY_BROWSER_KEY) {
+    return KEYBOARD_KEY_NAMES_BY_BROWSER_KEY[event.key];
+  }
+
+  return /^[a-zA-Z]$/.test(event.key) ? event.key.toLowerCase() : null;
 }
 
 // The byte key_input.c pushes for Ctrl and a letter.
@@ -81,7 +103,16 @@ function findKeyBytesOfBrowserKey(event) {
 }
 
 function listenForBrowserKeys() {
+  const pressedKeyboardKeyNames = new Set();
+
   canvas.addEventListener('keydown', (event) => {
+    const keyboardKeyName = findKeyboardKeyNameOfBrowserKey(event);
+
+    if (keyboardKeyName !== null) {
+      pressedKeyboardKeyNames.add(keyboardKeyName);
+      storeIsKeyPressed(keyboardKeyName, true);
+    }
+
     const keyBytes = findKeyBytesOfBrowserKey(event);
 
     if (keyBytes === null) {
@@ -90,6 +121,23 @@ function listenForBrowserKeys() {
 
     event.preventDefault();
     pushKeyBytes(keyBytes);
+  });
+
+  canvas.addEventListener('keyup', (event) => {
+    const keyboardKeyName = findKeyboardKeyNameOfBrowserKey(event);
+
+    if (keyboardKeyName !== null) {
+      pressedKeyboardKeyNames.delete(keyboardKeyName);
+      storeIsKeyPressed(keyboardKeyName, false);
+    }
+  });
+
+  canvas.addEventListener('blur', () => {
+    for (const keyboardKeyName of pressedKeyboardKeyNames) {
+      storeIsKeyPressed(keyboardKeyName, false);
+    }
+
+    pressedKeyboardKeyNames.clear();
   });
 }
 

@@ -76,7 +76,7 @@ LINK_FLAGS := -O2 -pthread -sUSE_SDL=2 -sPROXY_TO_PTHREAD -sPTHREAD_POOL_SIZE=4 
   -sINITIAL_MEMORY=256MB -sSTACK_SIZE=8MB -sDEFAULT_PTHREAD_STACK_SIZE=2MB \
   -sEXIT_RUNTIME=0 -sFORCE_FILESYSTEM=1 \
   -sEXPORTED_RUNTIME_METHODS=FS,HEAPU8,HEAPU32,addRunDependency,removeRunDependency,ccall \
-  -sEXPORTED_FUNCTIONS=_main,_area512_emulator_framebuffer,_area512_emulator_drawing_count,_area512_zero_emulator_push_key_bytes,_area512_zero_emulator_read_app_state \
+  -sEXPORTED_FUNCTIONS=_main,_area512_emulator_framebuffer,_area512_emulator_drawing_count,_area512_zero_emulator_push_key_bytes,_area512_zero_emulator_store_is_key_pressed,_area512_zero_emulator_read_app_state \
   -sENVIRONMENT=web,worker
 
 all: $(WEB_PATH)/area512.js

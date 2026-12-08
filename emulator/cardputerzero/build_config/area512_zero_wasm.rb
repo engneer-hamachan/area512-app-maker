@@ -39,4 +39,5 @@ MRuby::CrossBuild.new('wasm-area512-zero-app') do |conf|
 
   conf.gem gemdir: "#{area512_zero_app_path}/mrbgems/picoruby-area512-zero-sprite"
   conf.gem gemdir: "#{area512_zero_app_path}/mrbgems/picoruby-area512-zero-data"
+  conf.gem gemdir: "#{area512_zero_app_path}/mrbgems/picoruby-area512-zero-keyboard"
 end

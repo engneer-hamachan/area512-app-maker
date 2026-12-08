@@ -275,6 +275,7 @@ Most built-ins need a `require`:
 | `Machine`, `SD`, `File`, `Dir`, `Sandbox` | Loaded already (on the CardputerZero there is no `SD` or `Dir`) |
 | `Sprite`, `Display`, `Theme` (CardputerZero) | `'area512-zero-sprite'` |
 | `Area512Data` (CardputerZero) | `'area512-zero-data'` |
+| `Keyboard` (CardputerZero) | `'area512-zero-keyboard'` |
 
 ### The Cardputer
 
@@ -363,6 +364,7 @@ its own, and its window fills the screen. On the CardputerZero,
        .title_color  .dim_color  .select_color  .warning_color  .ink_color
        .lit_line_color  .lit_line_center_color  .glow_color
   Area512Data.load(name)  Area512Data.save(name, text)
+  Keyboard.pressed?(:a)   true while the key is held down
   ```
 
 - Read keys from `STDIN`, as on the Cardputer: `STDIN.getch` after `STDIN.raw!`
@@ -381,6 +383,12 @@ its own, and its window fills the screen. On the CardputerZero,
   ```
 
   Also take `h j k l`, as the examples do. `yonku/key_input.rb` reads both.
+- `Keyboard.pressed?(key)` is true while the key is held down, for a game that
+  moves while a key is held. `key` is `:a` to `:z`, `:up`, `:down`, `:left`,
+  `:right`, `:space`, `:return`, `:escape`, `:tab` or `:backspace`; any other
+  raises `ArgumentError`. Keys still send their bytes to `STDIN` too. In the
+  emulator only keys pressed on the page are held: `area512 key` sends bytes
+  and does not hold a key.
 - Give the app a key that quits it, such as `q`. The app ends when its last
   line returns, and its window closes.
 - Save with `Area512Data.save(name, text)` and read with

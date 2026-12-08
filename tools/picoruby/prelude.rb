@@ -37,6 +37,7 @@ class SPI < LogicTestStandIn; end
 class ADC < LogicTestStandIn; end
 # The CardputerZero's own classes.
 class Theme < LogicTestStandIn; end
+class Keyboard < LogicTestStandIn; end
 
 # Defined, as Kernel#load would answer Area512Data.load. Nothing is saved.
 class Area512Data < LogicTestStandIn
