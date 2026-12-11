@@ -156,9 +156,10 @@ Note what you take from each:
 
 ### Research the style, then ask the direction
 
-A style name such as "futurism" covers looks far apart from each other
-(the space-age advertising of the 1950s and 1960s, the Italian Futurist
-movement, the consoles of science-fiction spaceships, and more). Never pick
+A style name such as "cassette futurism" or "retro futuristic" covers looks
+far apart from each other (the space-age advertising of the 1950s and
+1960s, the consoles and CRT terminals of 1970s and 1980s machines and
+science fiction, the control rooms of real spaceflight, and more). Never pick
 one by yourself and never draw from a vague idea of it.
 
 - Research each style of `docs/area512-world.md` and each style the person
