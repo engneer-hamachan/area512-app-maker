@@ -55,6 +55,7 @@ says which sections below do not apply.
 
 3. Create `apps/<name>/` with `main.manifest` and `.ti-loader.manifest`.
 4. Look up what you need: read "Where things are", then the closest example.
+   Design the screens to `docs/area512-world.md`.
 5. Write the code, checking each method with the MCP.
 6. Draw the images, if the app has any. See "Images".
 7. Do a light check. See "Check the app".
@@ -69,6 +70,7 @@ says which sections below do not apply.
 
 | You need | Look in |
 |---|---|
+| The world of Area512: look, colors, words, how mistakes are shown | `docs/area512-world.md` |
 | Classes and methods, with argument types | the MCP |
 | What each API is for | `docs/reference/ruby-api.md` (CardputerZero: "The CardputerZero" below) |
 | Screens, lists, menus, dialogs, colors | `docs/reference/widget-api.md` (not on the CardputerZero) |

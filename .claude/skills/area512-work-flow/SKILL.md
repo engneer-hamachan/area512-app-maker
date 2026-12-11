@@ -141,8 +141,9 @@ look after the build costs far more than changing a mockup.
 
 ### Study first
 
-Before drawing anything, look at what the design should belong with, and
-note what you take from each:
+Before drawing anything, read `docs/area512-world.md`, the world every
+Area512 app belongs to, and look at what the design should belong with.
+Note what you take from each:
 
 - the closest apps of the same board: `docs/reference/examples*/`, and the
   apps in `/home/user/orz-games/apps/` (attach and clone
@@ -162,6 +163,9 @@ Write `workflow-runs/<name>/design.md`:
   board's screen, in which colors (on the CardputerZero, `Theme` colors),
   at which font size, and with which labels and key hints
 - what was taken from which app of the study, in one line each
+- where the app sits in the world of `docs/area512-world.md` (which tool or
+  game of the company it is), its words for success, confirmation and
+  mistakes in that voice, and the answer to each question of its section 9
 
 ### Draw the mockups
 
@@ -177,8 +181,9 @@ image editor:
   `apps/` afterwards.
 - Take a screenshot of each screen and enlarge it 4x with nearest-neighbour
   scaling to `workflow-runs/<name>/design/<number>-<screen>.png`.
-- Look at every image yourself first, and fix what looks odd before showing
-  it.
+- Look at every image yourself first, go through the questions of section 9
+  of `docs/area512-world.md`, and fix what looks odd or out of the world
+  before showing it.
 
 ### Review with the person
 

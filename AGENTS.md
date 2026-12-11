@@ -30,6 +30,9 @@ The person may know nothing about Area512, Ruby or the Cardputer.
 
 ## Rules
 
+- Design every app in the world of Area512: follow
+  [docs/area512-world.md](docs/area512-world.md) for its look, its words, its
+  motion and how it shows mistakes.
 - Apps live in `apps/<name>/`. Write them in Ruby.
 - Check every method with the picoruby-ti MCP of the app's device before you call
   it (`picoruby-ti-2432s028` for the 2432S028, `picoruby-ti-cardputerzero` for
