@@ -223,6 +223,21 @@ image editor:
 - Look at every image yourself first, go through the questions of section 10
   of `docs/area512-world.md`, and fix what looks odd or out of the world
   before showing it.
+- Then check the details yourself, part by part, and fix every slip before
+  showing anything; the person must never be the one to find them:
+  - Alignment: list the left, right, top and bottom edge in pixels of every
+    part (from the mockup's own numbers, or measured on the screenshot with
+    a short script), and check that parts meant to line up share an edge:
+    the right ends of the top bar, the writing area, the gauge and the
+    bottom strip; parts on one bar share its top and height; text in the
+    same column starts at the same x; text sits centred in its box.
+  - Spacing: the same gap for the same relation everywhere (inner margins
+    of panels, gaps between hints, between readouts).
+  - Consistency: the same part drawn the same way on every screen (title
+    bars, hints, lamps, readouts) and in every state.
+  - Fit: nothing cut off, overlapping or touching a frame; long names and
+    long lines handled.
+  Write what was checked and fixed under "Detail check" in `design.md`.
 
 ### Review with the person
 

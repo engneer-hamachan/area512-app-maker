@@ -404,8 +404,11 @@ its own, and its window fills the screen. On the CardputerZero,
     cursor pulse, the lamp of a state that is on, never so much that it
     distracts. Nothing moves or shows that does not stand for a real value
     of the app (section 4 of `docs/area512-world.md`).
-  - Finish the details: shadows and edges one pixel at a time, aligned
-    columns, numbers in fixed widths, labels that never overlap or get cut
+  - Finish the details: parts meant to line up share an edge to the
+    pixel (the right ends of bars and panels, the tops and heights of parts
+    on one bar, the left of text in one column), equal gaps for equal
+    relations, the same part drawn the same way on every screen, shadows
+    and edges one pixel at a time, aligned columns, numbers in fixed widths, labels that never overlap or get cut
     off, and every state (empty, full, long names, long text) drawn on
     purpose.
   - Redraw at a steady 30 frames or more per second while anything moves,

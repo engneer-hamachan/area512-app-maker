@@ -105,7 +105,7 @@ Return what you ran and what it printed.`,
     stopRuleMemory: 'The whole game stays one app. When a screen is slow, draw less per frame.',
     // The CardputerZero has resources to spare: its apps are held to a higher
     // standard of motion and detail.
-    finishRule: 'The CardputerZero has resources to spare: take great care over motion and detail, as "The CardputerZero" in docs/app-development.md says. Every change the player causes is animated (100 to 400 ms, and a key finishes it at once), the screen has quiet life while idle, and every detail is finished to the pixel. A screen that only switches from one still to the next fails its look criteria.',
+    finishRule: 'The CardputerZero has resources to spare: take great care over motion and detail, as "The CardputerZero" in docs/app-development.md says. Every change the player causes is animated (100 to 400 ms, and a key finishes it at once), the screen has quiet life while idle, and every detail is finished to the pixel. A screen that only switches from one still to the next fails its look criteria, and so does a part off its alignment by a pixel (a right edge, a top or a height that should match another part\'s, text off centre in its box, unequal gaps for equal relations).',
     reviewGuideSections: '"The CardputerZero"',
     reviewRisks: 'the screen that draws the most per frame, what the app builds up over the longest case (such as the deepest stage, the longest game or the most items), and the largest set of content to make',
     reviewFixOrder: 'draw less per frame, make tables smaller, spread a long computation over frames. The whole game stays one app.',
