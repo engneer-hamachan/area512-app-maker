@@ -1,13 +1,14 @@
 ---
 name: area512-work-flow
-description: Make an Area512 game from a game definition file (game-definitions/*.md). First hear the person out, one question at a time, to draw out what they want the game to be, and turn it yourself into design decisions and the bounds of the build, written into the definition; then, without asking anything more, review the plan with small probes, build the game in stages, each checked by a fresh agent before the next starts, and finally play it through and fix only the bugs that stop it from being played. Use only when the person runs /area512-work-flow <definition file>.
+description: Make an Area512 game from a game definition file (game-definitions/*.md). First hear the person out, one question at a time, to draw out what they want the game to be, and turn it yourself into design decisions and the bounds of the build, written into the definition; then design every screen and show the person mockups drawn in the emulator, revising them until the person approves; then, without asking anything more, review the plan with small probes, build the game in stages, each checked by a fresh agent before the next starts, and finally play it through and fix only the bugs that stop it from being played. Use only when the person runs /area512-work-flow <definition file>.
 argument-hint: <definition file>
 ---
 
 The definition file is `$ARGUMENTS`. This command authorizes the Workflow tool.
 
-Ask the person questions only in the hearing (step 2), before the workflow
-starts. Once the workflow starts, do not stop until it has finished: never ask
+Ask the person questions only in the hearing (step 2) and the design
+review (step 3), before the workflow starts. Never start the build before
+the person has approved the design. Once the workflow starts, do not stop until it has finished: never ask
 the person anything, never end the work early, and never cancel the workflow.
 
 ## 1. Read the definition
@@ -130,11 +131,69 @@ about them. They decide whether the run finishes:
 - Write what you took from the answers into `Fun`, `Play` or `Look`, in the
   person's words where you can, replacing a line it changes. Write the
   bounds of the build as `Play` lines.
-- Show the person the changed lines, said as what they will see, and ask
-  once whether to start. Start only when they say so. If they say to start
-  earlier, stop asking and start.
+- Show the person the changed lines, said as what they will see. Then go on
+  to the design (step 3); do not ask whether to start the build yet.
 
-## 3. Keep a copy of an existing app
+## 3. Design, approved before the build
+
+The look is settled here, with the person, before any app code. Changing a
+look after the build costs far more than changing a mockup.
+
+### Study first
+
+Before drawing anything, look at what the design should belong with, and
+note what you take from each:
+
+- the closest apps of the same board: `docs/reference/examples*/`, and the
+  apps in `/home/user/orz-games/apps/` (attach and clone
+  engneer-hamachan/orz-games if it is missing) with their `screenshot.png`;
+  for the CardputerZero, above all the ones whose README says so
+- Area512's own look: the screenshots in the images of
+  engneer-hamachan/area512 (`image/*_ui.jpg`; clone it to read them) and its
+  theme colors
+- any app or look the person named
+
+### Write the design
+
+Write `workflow-runs/<name>/design.md`:
+
+- for each screen and each state worth seeing (start, play, a dialog or
+  panel, the end): what is on it, where, at which size in pixels of the
+  board's screen, in which colors (on the CardputerZero, `Theme` colors),
+  at which font size, and with which labels and key hints
+- what was taken from which app of the study, in one line each
+
+### Draw the mockups
+
+Draw each screen of `design.md` in the emulator, with the board's real
+drawing (the same classes, fonts and colors the app will use), not with an
+image editor:
+
+- Write a throwaway mockup app in `workflow-runs/<name>/design-mock/` that
+  only draws: one screen per key press (`1`, `2`, ...) with fixed sample
+  content (text, numbers, cards) that looks like a real moment of play.
+  Check its methods with the board's MCP like any app.
+- Copy it to `apps/<name>_design/` only while it runs, and remove it from
+  `apps/` afterwards.
+- Take a screenshot of each screen and enlarge it 4x with nearest-neighbour
+  scaling to `workflow-runs/<name>/design/<number>-<screen>.png`.
+- Look at every image yourself first, and fix what looks odd before showing
+  it.
+
+### Review with the person
+
+- Send the images with SendUserFile, and say in a few lines per screen what
+  it shows and what it took from which app, in the person's words (no
+  internals, as `AGENTS.md` says).
+- Ask with AskUserQuestion whether the design is good as it is, or what to
+  change. Take each request into `design.md` and the mockups, draw again,
+  and show the changed screens. Repeat until the person approves.
+- When they approve, write "Approved" with the date at the top of
+  `design.md`, and keep only the approved images in
+  `workflow-runs/<name>/design/`.
+- Ask the person whether to start the build. Start only when they say so.
+
+## 4. Keep a copy of an existing app
 
 `apps/` is not in git. If `apps/<name>/` exists, copy it before the workflow
 changes it:
@@ -144,7 +203,7 @@ mkdir -p workflow-runs/<name>
 cp -r apps/<name> workflow-runs/<name>/app-before-$(date +%Y%m%d-%H%M%S)
 ```
 
-## 4. Run the workflow
+## 5. Run the workflow
 
 ```
 Workflow({
@@ -156,7 +215,9 @@ Workflow({
     genre: "<genre>",
     funLines: ["<each Fun line>"],
     playLines: ["<each Play line>"],
-    visualLines: ["<each Look line>"]
+    visualLines: ["<each Look line>"],
+    designPath: "workflow-runs/<name>/design.md",
+    designImages: ["workflow-runs/<name>/design/<each approved image>.png"]
   }
 })
 ```
@@ -177,10 +238,12 @@ fails after its tries, or whose builder stays blocked after its redesigns,
 is not run again: the run goes on and returns it in `unreachedStages`. Do not
 run the workflow again for it: report it.
 
-## 5. Report
+## 6. Report
 
 Write `workflow-runs/<name>/report.md` from the result:
 
+- the approved design (`design.md`, its images) and each "Design
+  deviations" entry of `build-log.md`: what differs from the mockup and why
 - each build stage (`stageOutcomes`): its goal, whether its check passed, the
   number of attempts, the reason of its last check and the redesigns it needed
 - the final check (`finalCheck`): whether the game is playable, the fatal
