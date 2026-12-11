@@ -129,7 +129,8 @@ about them. They decide whether the run finishes:
 
 - Keep the old file as `workflow-runs/<name>/definition-before-hearing.md`.
 - Write what you took from the answers into `Fun`, `Play` or `Look`, in the
-  person's words where you can, replacing a line it changes. Write the
+  person's words where you can, replacing a line it changes. Their words
+  describe the game; they are not text for the screen (see "Screen text"). Write the
   bounds of the build as `Play` lines.
 - Show the person the changed lines, said as what they will see. Then go on
   to the design (step 3); do not ask whether to start the build yet.
@@ -139,49 +140,79 @@ about them. They decide whether the run finishes:
 The look is settled here, with the person, before any app code. Changing a
 look after the build costs far more than changing a mockup.
 
-### Study first
+### Read the world, not other apps
 
-Before drawing anything, read `docs/area512-world.md`, the world every
-Area512 app belongs to, and look at what the design should belong with.
-Note what you take from each:
+Read `docs/area512-world.md` before anything else. It is the only source of
+the look: its styles (section 3), its rules for parts (section 4), colors,
+lines and type (section 5), motion (section 6) and words (section 7).
 
-- the closest apps of the same board: `docs/reference/examples*/`, and the
-  apps in `/home/user/orz-games/apps/` (attach and clone
-  engneer-hamachan/orz-games if it is missing) with their `screenshot.png`;
-  for the CardputerZero, above all the ones whose README says so
-- Area512's own look: the screenshots in the images of
-  engneer-hamachan/area512 (`image/*_ui.jpg`; clone it to read them) and its
-  theme colors
-- any app or look the person named
+Do not study other apps (`docs/reference/`, orz-games, Area512's own
+screenshots) to find a look, and do not copy a layout from them. They show
+what was made before, not what this app should be; a design put together
+from them is an ordinary layout with a few borrowed parts. Open one only to
+check a shared convention the world guide names (the `[KEY] word` hints, the
+`Theme` colors), or when the person names an app to follow.
 
-### Research the style, then ask the direction
+### Research the style on the web, then ask the direction
 
-A style name such as "cassette futurism" or "retro futuristic" covers looks
-far apart from each other (the space-age advertising of the 1950s and
-1960s, the consoles and CRT terminals of 1970s and 1980s machines and
-science fiction, the control rooms of real spaceflight, and more). Never pick
-one by yourself and never draw from a vague idea of it.
+The design comes from the styles that `docs/area512-world.md` names
+("cassette futurism" and "retro futuristic") and from any style the person
+names, researched on the web. A style name covers looks far apart from each
+other (the space-age advertising of the 1950s and 1960s, the consoles and
+CRT terminals of 1970s and 1980s machines and science fiction, the control
+rooms of real spaceflight, and more). Never pick one by yourself, and never
+draw from what you already know or a vague idea of it: everything the
+mockups draw must be traced to a page or a picture you found.
 
-- Research each style of `docs/area512-world.md` and each style the person
-  named on the web (WebSearch, and the web-fetch agent or WebFetch for
-  pages): its periods and branches, and for each branch what its screens or
-  graphics are made of (composition, shapes, lines, type, colors, motion),
-  with 2 or 3 well-known examples. Write it in
-  `workflow-runs/<name>/style-research.md`, each branch with the concrete
-  parts a mockup would draw.
+- Research each style for real, not with one or two searches:
+  - Run several WebSearch queries per style (the style name, each branch,
+    "screens of ...", "interface of ...", the well-known works of it), and
+    read the pages with WebFetch or the web-fetch agent: at least 3 pages per
+    style, design writing and fan archives of the works, not shop pages.
+  - Look at pictures of the real works: screenshots of film and game
+    interfaces, photos of the consoles and panels, the posters and
+    advertisements. Download each with exactly
+    `curl -fsSL --max-filesize 5000000 -o workflow-runs/<name>/style-refs/<number>.<png|jpg|gif|webp> '<url>'`
+    and look at it with Read. Only images; never run, unpack or open a
+    downloaded file other than looking at it with Read. At least 2 pictures
+    per branch.
+  - If the network refuses a host, do not look for the same pictures on
+    another host. Tell the person which host is refused and ask them to
+    allow it (see "Network access" and `read_documentation`), and wait.
+    Never go on to draw a branch you have not seen.
+- Write `workflow-runs/<name>/style-research.md`: per style, its periods and
+  branches; per branch the works it comes from, the pages (URL) and the
+  pictures (path and URL) you used, and what its screens or graphics are
+  made of, as seen in those pictures: composition, frames, shapes, line
+  widths, type (size, weight, slant, case), how numbers and labels are
+  shown, colors and how many, motion. Write each as a part a mockup can
+  draw, citing the picture it was seen in. A line with no source is
+  removed.
 - Then ask the person, with AskUserQuestion, which branch this app should
   take: one option per branch, each described by what the screen will show
-  (not by its name alone), plus "mix them". Ask before any mockup is drawn,
-  and draw only the chosen direction.
+  (not by its name alone), plus "mix them". Send the pictures of each branch
+  with SendUserFile with the question. Ask before any mockup is drawn, and
+  draw only the chosen direction.
 - A design in the chosen direction must show it in its structure (the
   frame, the composition, the main parts of the screen), not only in a few
-  decorations added to an ordinary layout.
+  decorations added to an ordinary layout. Before drawing, put a picture of
+  the branch beside each planned screen and check that someone who knows
+  the picture would recognise the screen as its kind.
 - Design and function are one (section 4 of `docs/area512-world.md`). The
   style shows in how the app's real parts are drawn: every lamp, gauge,
   readout, label and line shows a real value of the app or is something
   the person operates. Never add a part for its look alone: no made-up
   model numbers, codes or section numbers, no fake instruments, no
   decoration that tells nothing.
+
+### Screen text
+
+The words on the screen follow section 7 of `docs/area512-world.md`: short
+English office words, in the company's voice. Talk with the person in their
+language, but never put their language on the screen, not even a word they
+used in the hearing (write it into English, as the company would say it),
+unless they ask in so many words for the screen to be in that language.
+Labels for sizes, levels or modes are English words too.
 
 ### Write the design
 
@@ -193,7 +224,7 @@ Write `workflow-runs/<name>/design.md`:
   removed), what is on it, where, at which size in pixels of the
   board's screen, in which colors (on the CardputerZero, `Theme` colors),
   at which font size, and with which labels and key hints
-- what was taken from which app of the study, in one line each
+- for each part, the picture of `style-research.md` it is drawn from
 - where the app sits in the world of `docs/area512-world.md` (which tool or
   game of the company it is), its words for success, confirmation and
   mistakes in that voice, and the answer to each question of its section 10
@@ -221,9 +252,11 @@ image editor:
   `workflow-runs/<name>/design/<number>-<motion>-frames.png`.
 - Take a screenshot of each screen and enlarge it 4x with nearest-neighbour
   scaling to `workflow-runs/<name>/design/<number>-<screen>.png`.
-- Look at every image yourself first, go through the questions of section 10
-  of `docs/area512-world.md`, and fix what looks odd or out of the world
-  before showing it.
+- Look at every image yourself first, beside the pictures of the chosen
+  branch, go through the questions of section 10 of `docs/area512-world.md`,
+  check that no text on it is in any language but English (see "Screen
+  text"), and fix what looks odd, plain or out of the world before showing
+  it.
 - Then check the details yourself, part by part, and fix every slip before
   showing anything; the person must never be the one to find them:
   - Alignment: list the left, right, top and bottom edge in pixels of every
@@ -243,8 +276,8 @@ image editor:
 ### Review with the person
 
 - Send the images with SendUserFile, and say in a few lines per screen what
-  it shows and what it took from which app, in the person's words (no
-  internals, as `AGENTS.md` says).
+  it shows and which picture of the chosen style it took what from, in the
+  person's words (no internals, as `AGENTS.md` says).
 - Ask with AskUserQuestion whether the design is good as it is, or what to
   change. Take each request into `design.md` and the mockups, draw again,
   and show the changed screens. Repeat until the person approves.

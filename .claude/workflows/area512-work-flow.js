@@ -200,6 +200,7 @@ const COMMON_RULES = `You are one step of an unattended workflow that makes the 
 - The definition is \`${ARGS.definitionPath}\`. Work files go in \`${runDirectory}/\`.
 - ${DESIGN_RULE}
 - The app must never print: no \`puts\`, \`print\`, \`p\`, \`pp\` or \`printf\`, for debugging, for logging or for test evidence. ${boardSettings.printedTextNote} Evidence comes from the screen (screenshots and the bot's \`readScreen\`), and for criteria checked by a logic test, from the output of that test. Logic tests run outside the app and may print; the app never does.
+- Every word on the screen is short English office words, as section 7 of docs/area512-world.md says. Never put Japanese or any other language on the screen, even where the definition quotes the person in it; write it in English. Text in another language on any screen fails the criterion of that screen.
 - Nothing may flicker within one screen of the app. Text and parts that should stay on a screen are drawn every frame, in the same place.
 ${boardSettings.finishRule ? `- ${boardSettings.finishRule}\n` : ''}- An unnatural look is a fail, never a detail. Whatever a person who knows the real thing would find odd at first glance on any screen (what is in front of what, sizes against distance, where things stand and what touches what, light and proportions, motion, overlapping or cut-off text) fails the criterion of that screen (and B4, where B4 is judged), even when the pass condition is otherwise met.`
 
