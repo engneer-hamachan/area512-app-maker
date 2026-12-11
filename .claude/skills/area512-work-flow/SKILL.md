@@ -30,6 +30,14 @@ from what you already know:
    declined, or no tool can ask, tell the person which host or tool failed
    and stop the design there until they say how to go on.
 
+A rate limit is not a refusal. When a site answers that it is rate
+limited (HTTP 429, "Too Many Requests", "rate limit exceeded", a temporary
+block page), do not wait for it, do not retry it, and do not ask for it:
+move at once to another site that has the same kind of page or picture
+(another archive, wiki, museum or design site), and come back to the first
+one only if no other site has it. Asking for a host is only for hosts the
+network refuses.
+
 This holds in the hearing, the design and before the workflow. The workflow
 itself cannot ask: it returns the hosts it was refused (`refusedHosts`), and
 you ask for them as above when it ends (see "Report").
