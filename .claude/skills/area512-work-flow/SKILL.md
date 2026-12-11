@@ -154,6 +154,28 @@ Note what you take from each:
   theme colors
 - any app or look the person named
 
+### Research the style, then ask the direction
+
+A style name such as "futurism" covers looks far apart from each other
+(the space-age advertising of the 1950s and 1960s, the Italian Futurist
+movement, the consoles of science-fiction spaceships, and more). Never pick
+one by yourself and never draw from a vague idea of it.
+
+- Research each style of `docs/area512-world.md` and each style the person
+  named on the web (WebSearch, and the web-fetch agent or WebFetch for
+  pages): its periods and branches, and for each branch what its screens or
+  graphics are made of (composition, shapes, lines, type, colors, motion),
+  with 2 or 3 well-known examples. Write it in
+  `workflow-runs/<name>/style-research.md`, each branch with the concrete
+  parts a mockup would draw.
+- Then ask the person, with AskUserQuestion, which branch this app should
+  take: one option per branch, each described by what the screen will show
+  (not by its name alone), plus "mix them". Ask before any mockup is drawn,
+  and draw only the chosen direction.
+- A design in the chosen direction must show it in its structure (the
+  frame, the composition, the main parts of the screen), not only in a few
+  decorations added to an ordinary layout.
+
 ### Write the design
 
 Write `workflow-runs/<name>/design.md`:
@@ -166,6 +188,12 @@ Write `workflow-runs/<name>/design.md`:
 - where the app sits in the world of `docs/area512-world.md` (which tool or
   game of the company it is), its words for success, confirmation and
   mistakes in that voice, and the answer to each question of its section 9
+- the chosen style direction, and for each screen which of its parts from
+  `style-research.md` it uses and where
+- on the CardputerZero, the motion and details of every screen: what moves
+  on each action (typing, a move, opening and closing a panel, success, a
+  mistake), how many frames and how long, and the small details that make
+  it feel finished (see "The CardputerZero" in `docs/app-development.md`)
 
 ### Draw the mockups
 
@@ -179,6 +207,9 @@ image editor:
   Check its methods with the board's MCP like any app.
 - Copy it to `apps/<name>_design/` only while it runs, and remove it from
   `apps/` afterwards.
+- On the CardputerZero, also play each motion of `design.md` in the mockup
+  (one key per motion) and keep a strip of its frames, side by side, as
+  `workflow-runs/<name>/design/<number>-<motion>-frames.png`.
 - Take a screenshot of each screen and enlarge it 4x with nearest-neighbour
   scaling to `workflow-runs/<name>/design/<number>-<screen>.png`.
 - Look at every image yourself first, go through the questions of section 9

@@ -391,6 +391,23 @@ its own, and its window fills the screen. On the CardputerZero,
   raises `ArgumentError`. Keys still send their bytes to `STDIN` too. In the
   emulator only keys pressed on the page are held: `area512 key` sends bytes
   and does not hold a key.
+- Make it rich. The CardputerZero has a fast processor and memory to
+  spare, so an app for it is held to a higher standard of finish than one
+  for the Cardputer. Take great care over motion and detail:
+  - Animate every change the player causes: a panel slides or unfolds
+    instead of appearing, a cursor or selection glides to its place, a
+    success gives a short burst (a flash, a sparkle, a stamp), a mistake
+    gives a short shake or an alarm blink. Keep each to 100 to 400 ms so
+    that it never slows a person down, and let a key pressed during a
+    motion finish it at once.
+  - Give the screen life while idle: a soft cursor pulse, a slowly moving
+    gauge, scanning lines or lamps, never so much that it distracts.
+  - Finish the details: shadows and edges one pixel at a time, aligned
+    columns, numbers in fixed widths, labels that never overlap or get cut
+    off, and every state (empty, full, long names, long text) drawn on
+    purpose.
+  - Redraw at a steady 30 frames or more per second while anything moves,
+    and draw only on a change or a motion when nothing moves.
 - Give the app a key that quits it, such as `q`. The app ends when its last
   line returns, and its window closes.
 - Save with `Area512Data.save(name, text)` and read with

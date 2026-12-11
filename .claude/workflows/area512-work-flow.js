@@ -103,6 +103,9 @@ Return what you ran and what it printed.`,
     rubyErrorDescription: 'a Ruby error (in `area512 errors`)',
     memoryPlanSection: 'Keep it within the board\'s screen as the guide gives it. Add a section "Memory plan": the one app and its files by role. The CardputerZero has no 100 KB limit and no Area512.run_next (see "The CardputerZero" in the guide): the whole game is one app in its folder.',
     stopRuleMemory: 'The whole game stays one app. When a screen is slow, draw less per frame.',
+    // The CardputerZero has resources to spare: its apps are held to a higher
+    // standard of motion and detail.
+    finishRule: 'The CardputerZero has resources to spare: take great care over motion and detail, as "The CardputerZero" in docs/app-development.md says. Every change the player causes is animated (100 to 400 ms, and a key finishes it at once), the screen has quiet life while idle, and every detail is finished to the pixel. A screen that only switches from one still to the next fails its look criteria.',
     reviewGuideSections: '"The CardputerZero"',
     reviewRisks: 'the screen that draws the most per frame, what the app builds up over the longest case (such as the deepest stage, the longest game or the most items), and the largest set of content to make',
     reviewFixOrder: 'draw less per frame, make tables smaller, spread a long computation over frames. The whole game stays one app.',
@@ -192,7 +195,7 @@ const COMMON_RULES = `You are one step of an unattended workflow that makes the 
 - ${DESIGN_RULE}
 - The app must never print: no \`puts\`, \`print\`, \`p\`, \`pp\` or \`printf\`, for debugging, for logging or for test evidence. ${boardSettings.printedTextNote} Evidence comes from the screen (screenshots and the bot's \`readScreen\`), and for criteria checked by a logic test, from the output of that test. Logic tests run outside the app and may print; the app never does.
 - Nothing may flicker within one screen of the app. Text and parts that should stay on a screen are drawn every frame, in the same place.
-- An unnatural look is a fail, never a detail. Whatever a person who knows the real thing would find odd at first glance on any screen (what is in front of what, sizes against distance, where things stand and what touches what, light and proportions, motion, overlapping or cut-off text) fails the criterion of that screen (and B4, where B4 is judged), even when the pass condition is otherwise met.`
+${boardSettings.finishRule ? `- ${boardSettings.finishRule}\n` : ''}- An unnatural look is a fail, never a detail. Whatever a person who knows the real thing would find odd at first glance on any screen (what is in front of what, sizes against distance, where things stand and what touches what, light and proportions, motion, overlapping or cut-off text) fails the criterion of that screen (and B4, where B4 is judged), even when the pass condition is otherwise met.`
 
 const DESIGN_RULE = `The design is approved by the person: \`${ARGS.designPath}\` and its mockups ${ARGS.designImages.map((path) => `\`${path}\``).join(', ')}. Open each mockup with Read. Every screen of the app looks as its mockup shows: the same layout and sizes, the same colors, the same font sizes, the same labels and key hints, the same decorations. Do not redesign, restyle, add or drop anything of the look. Only where a mockup cannot be built on the device, do the closest thing and write what differs and why under "Design deviations" in \`${runDirectory}/build-log.md\`. A screen, message or motion the design does not show is made in the style of the ones it shows and in the world of docs/area512-world.md (its look, its cheerful and kind words, mistakes that never blame the player or lose their work).`
 
