@@ -400,8 +400,10 @@ its own, and its window fills the screen. On the CardputerZero,
     gives a short shake or an alarm blink. Keep each to 100 to 400 ms so
     that it never slows a person down, and let a key pressed during a
     motion finish it at once.
-  - Give the screen life while idle: a soft cursor pulse, a slowly moving
-    gauge, scanning lines or lamps, never so much that it distracts.
+  - Give the screen life while idle through its working parts only: a soft
+    cursor pulse, the lamp of a state that is on, never so much that it
+    distracts. Nothing moves or shows that does not stand for a real value
+    of the app (section 4 of `docs/area512-world.md`).
   - Finish the details: shadows and edges one pixel at a time, aligned
     columns, numbers in fixed widths, labels that never overlap or get cut
     off, and every state (empty, full, long names, long text) drawn on

@@ -175,19 +175,27 @@ one by yourself and never draw from a vague idea of it.
 - A design in the chosen direction must show it in its structure (the
   frame, the composition, the main parts of the screen), not only in a few
   decorations added to an ordinary layout.
+- Design and function are one (section 4 of `docs/area512-world.md`). The
+  style shows in how the app's real parts are drawn: every lamp, gauge,
+  readout, label and line shows a real value of the app or is something
+  the person operates. Never add a part for its look alone: no made-up
+  model numbers, codes or section numbers, no fake instruments, no
+  decoration that tells nothing.
 
 ### Write the design
 
 Write `workflow-runs/<name>/design.md`:
 
 - for each screen and each state worth seeing (start, play, a dialog or
-  panel, the end): what is on it, where, at which size in pixels of the
+  panel, the end): every part on it with its job in one line (the real
+  value it shows, or what the person does with it; a part with no job is
+  removed), what is on it, where, at which size in pixels of the
   board's screen, in which colors (on the CardputerZero, `Theme` colors),
   at which font size, and with which labels and key hints
 - what was taken from which app of the study, in one line each
 - where the app sits in the world of `docs/area512-world.md` (which tool or
   game of the company it is), its words for success, confirmation and
-  mistakes in that voice, and the answer to each question of its section 9
+  mistakes in that voice, and the answer to each question of its section 10
 - the chosen style direction, and for each screen which of its parts from
   `style-research.md` it uses and where
 - on the CardputerZero, the motion and details of every screen: what moves
@@ -212,7 +220,7 @@ image editor:
   `workflow-runs/<name>/design/<number>-<motion>-frames.png`.
 - Take a screenshot of each screen and enlarge it 4x with nearest-neighbour
   scaling to `workflow-runs/<name>/design/<number>-<screen>.png`.
-- Look at every image yourself first, go through the questions of section 9
+- Look at every image yourself first, go through the questions of section 10
   of `docs/area512-world.md`, and fix what looks odd or out of the world
   before showing it.
 
