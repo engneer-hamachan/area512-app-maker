@@ -33,6 +33,8 @@ for (const key of ['funLines', 'playLines', 'visualLines']) {
 
 const appName = ARGS.appName
 
+
+
 // What the Cardputer and the 2432S028 share: the file manager starts the app,
 // the VM has a fixed memory (100 KB and 80 KB), and a game too large for it is
 // split into apps handed off with Area512.run_next.
@@ -183,6 +185,10 @@ const BUILT_IN_CRITERIA = [
   }] : []),
 ]
 
+const DESIGN_RULE = `The design is approved by the person: \`${ARGS.designPath}\` and its mockups ${ARGS.designImages.map((path) => `\`${path}\``).join(', ')}. Open each mockup with Read. Every screen of the app looks as its mockup shows: the same layout and sizes, the same colors, the same font sizes, the same labels and key hints, the same decorations. Do not redesign, restyle, add or drop anything of the look. Only where a mockup cannot be built on the device, do the closest thing and write what differs and why under "Design deviations" in \`${runDirectory}/build-log.md\`. A screen, message or motion the design does not show is made in the style of the ones it shows and in the world of docs/area512-world.md (its look, its cheerful and kind words, mistakes that never blame the player or lose their work). Every part on a screen has a job: it shows a real value of the app or is something the person operates; never add made-up codes or model numbers, fake instruments or decoration that tells nothing (section 4 of docs/area512-world.md).`
+
+const designImageEntries = ARGS.designImages.map((path) => ({ path, lineIds: ['design'], whatToTake: 'An approved mockup: match it exactly (layout, sizes, colors, fonts, labels, key hints).' }))
+
 const COMMON_RULES = `You are one step of an unattended workflow that makes the Area512 app \`${appName}\` for the ${boardSettings.deviceColumnName}.
 - Nobody is watching. Never ask anything and never wait for an answer. When something is not decided, take the sensible default and say which one in your result.
 - Follow docs/app-development.md and AGENTS.md, using only the "${boardSettings.deviceColumnName}" column of the "Which device" table. The emulator service is \`${boardSettings.emulatorService}\`. The MCP server is \`${boardSettings.mcpServerName}\`. Always use it to check methods; if its tools are not connected, stop and report that in your result, and do not check methods any other way.
@@ -196,10 +202,6 @@ const COMMON_RULES = `You are one step of an unattended workflow that makes the 
 - The app must never print: no \`puts\`, \`print\`, \`p\`, \`pp\` or \`printf\`, for debugging, for logging or for test evidence. ${boardSettings.printedTextNote} Evidence comes from the screen (screenshots and the bot's \`readScreen\`), and for criteria checked by a logic test, from the output of that test. Logic tests run outside the app and may print; the app never does.
 - Nothing may flicker within one screen of the app. Text and parts that should stay on a screen are drawn every frame, in the same place.
 ${boardSettings.finishRule ? `- ${boardSettings.finishRule}\n` : ''}- An unnatural look is a fail, never a detail. Whatever a person who knows the real thing would find odd at first glance on any screen (what is in front of what, sizes against distance, where things stand and what touches what, light and proportions, motion, overlapping or cut-off text) fails the criterion of that screen (and B4, where B4 is judged), even when the pass condition is otherwise met.`
-
-const DESIGN_RULE = `The design is approved by the person: \`${ARGS.designPath}\` and its mockups ${ARGS.designImages.map((path) => `\`${path}\``).join(', ')}. Open each mockup with Read. Every screen of the app looks as its mockup shows: the same layout and sizes, the same colors, the same font sizes, the same labels and key hints, the same decorations. Do not redesign, restyle, add or drop anything of the look. Only where a mockup cannot be built on the device, do the closest thing and write what differs and why under "Design deviations" in \`${runDirectory}/build-log.md\`. A screen, message or motion the design does not show is made in the style of the ones it shows and in the world of docs/area512-world.md (its look, its cheerful and kind words, mistakes that never blame the player or lose their work). Every part on a screen has a job: it shows a real value of the app or is something the person operates; never add made-up codes or model numbers, fake instruments or decoration that tells nothing (section 4 of docs/area512-world.md).`
-
-const designImageEntries = ARGS.designImages.map((path) => ({ path, lineIds: ['design'], whatToTake: 'An approved mockup: match it exactly (layout, sizes, colors, fonts, labels, key hints).' }))
 
 const describeLines = (lineEntries) => lineEntries.map((entry) => `${entry.lineId}: ${entry.text}`).join('\n')
 
