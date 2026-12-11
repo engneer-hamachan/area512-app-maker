@@ -11,6 +11,29 @@ review (step 3), before the workflow starts. Never start the build before
 the person has approved the design. Once the workflow starts, do not stop until it has finished: never ask
 the person anything, never end the work early, and never cancel the workflow.
 
+## When the web fails, ask for it
+
+Every web search, page and picture the steps below call for must be done.
+When one fails — WebSearch returns nothing or an error, WebFetch or `curl`
+is refused (an `[agent-proxy]` line, "Host not in allowlist", HTTP 403 from
+the proxy) or the tool is not there — never skip it, never go on without
+it, never look for the same thing on another host, and never fill the gap
+from what you already know:
+
+1. Call `read_documentation` with topic `environment.network`, then
+   `get_environment`.
+2. Ask for the refused hosts at once with the tool its description names
+   (`switch_environment` to a saved environment that allows them, or
+   `update_environment` / `create_environment` to add them). Calling that
+   tool is the request: the person approves it.
+3. When it is approved, try the same search, page or picture again. If it is
+   declined, or no tool can ask, tell the person which host or tool failed
+   and stop the design there until they say how to go on.
+
+This holds in the hearing, the design and before the workflow. The workflow
+itself cannot ask: it returns the hosts it was refused (`refusedHosts`), and
+you ask for them as above when it ends (see "Report").
+
 ## 1. Read the definition
 
 Read the file. If no file is given or it does not exist, say so and stop.
@@ -176,10 +199,9 @@ mockups draw must be traced to a page or a picture you found.
     and look at it with Read. Only images; never run, unpack or open a
     downloaded file other than looking at it with Read. At least 2 pictures
     per branch.
-  - If the network refuses a host, do not look for the same pictures on
-    another host. Tell the person which host is refused and ask them to
-    allow it (see "Network access" and `read_documentation`), and wait.
-    Never go on to draw a branch you have not seen.
+  - If a search, a page or a picture fails, follow "When the web fails, ask
+    for it" before anything else. Never go on to draw a branch you have not
+    seen.
 - Write `workflow-runs/<name>/style-research.md`: per style, its periods and
   branches; per branch the works it comes from, the pages (URL) and the
   pictures (path and URL) you used, and what its screens or graphics are
@@ -347,6 +369,9 @@ Write `workflow-runs/<name>/report.md` from the result:
   each with why it is taken for granted
 - the changes of the plan review (`planChanges`)
 - the reference images: path and source URL
+- `refusedHosts`: if it is not empty, ask for those hosts as "When the web
+  fails, ask for it" says, and once they are allowed, run the reference
+  search again (`resumeFromRunId`) before you call the look finished
 - `defaultsTaken`, and the look lines without a reference image
   (`linesWithoutReference`)
 - if `unreachedStages` is not empty, or the final check left fatal bugs: each
